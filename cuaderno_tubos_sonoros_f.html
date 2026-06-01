@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="author" content="Oscar Alejandro Ramírez Espinosa, Jeny Maritza Mora Cardona">
+<meta name="copyright" content="© 2026 Oscar Alejandro Ramírez Espinosa y Jeny Maritza Mora Cardona. Todos los derechos reservados.">
+<meta name="description" content="Cuaderno Digital Interactivo: Tubos Sonoros — Acústica, Armónicos, Resonancia, Órganos y Flautas. Ingeniería Industrial 2026.">
+<meta name="keywords" content="tubos sonoros, acústica, resonancia, armónicos, tubo abierto, tubo cerrado, frecuencia fundamental, ingeniería industrial">
+<title>Tubos Sonoros — Cuaderno Digital Interactivo · 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+/* ── RESET & ROOT ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1b12;--bg2:#060e08;
+  --paper:#faf8f2;--paper2:#f2ede0;--paper3:#edf5ee;
+  --ink:#1a2a1e;--inkm:#3a5040;--inkl:#6a8870;
+  --ac:#1a6b3a;--ac2:#c87c18;--ac3:#1a5a8a;--danger:#a03020;--gold:#b8922a;
+  --spine:linear-gradient(to right,#8a6020,#e8d090,#b08030,#e8d090,#8a6020);
+  --flip:.8s;
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+  --fh:'Kalam',cursive;
+  --fm:'JetBrains Mono',monospace;
+}
+body.dm{--paper:#172012;--paper2:#111a0e;--paper3:#0e1810;--ink:#d8e8d0;--inkm:#80a878;--inkl:#406840;--bg:#050c06;--bg2:#030703}
+html,body{width:100%;height:100vh;overflow:hidden;font-family:var(--fb);background:var(--bg) radial-gradient(ellipse at 30% 20%,var(--bg),var(--bg2));color:var(--ink)}
+h1,h2,h3,h4{font-family:var(--fd)}
+
+/* ── SPLASH ── */
+#splash{position:fixed;inset:0;z-index:9000;background:linear-gradient(160deg,#040e06 0%,#0a1c0c 50%,#030803 100%);display:flex;align-items:center;justify-content:center;transition:opacity .9s,visibility .9s}
+#splash.gone{opacity:0;visibility:hidden;pointer-events:none}
+.sc{position:relative;width:min(560px,90vw);padding:42px 38px 34px;border:1.5px solid rgba(184,146,42,.5);border-radius:4px;text-align:center;animation:cIn 1s cubic-bezier(.22,1,.36,1) both;overflow:hidden}
+.sc::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(26,107,58,.2),transparent 70%);pointer-events:none}
+@keyframes cIn{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+.slogo{width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--ac) 0deg 120deg,var(--ac2) 120deg 240deg,var(--ac3) 240deg 360deg);display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto 14px;box-shadow:0 0 0 6px rgba(255,255,255,.05),0 8px 28px rgba(26,107,58,.45);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.st{font-family:var(--fd);font-weight:900;font-size:2rem;color:var(--gold);line-height:1.2;margin-bottom:9px;text-shadow:0 2px 22px rgba(184,146,42,.45)}
+.ss{color:#7ab890;font-size:.91rem;line-height:1.65;margin-bottom:16px}
+.sa{font-family:var(--fd);font-style:italic;color:#b8d0bc;font-size:.98rem;margin-bottom:5px}
+.sy{color:#3a4a3c;font-size:.79rem;margin-bottom:26px}
+#btnO{background:var(--ac);color:#fff;border:none;padding:13px 42px;font-family:var(--fd);font-weight:700;font-size:1rem;letter-spacing:.5px;border-radius:4px;cursor:pointer;box-shadow:0 4px 22px rgba(26,107,58,.55);transition:all .25s}
+#btnO:hover{background:#1e8044;transform:translateY(-2px);box-shadow:0 8px 30px rgba(26,107,58,.65)}
+.scp{color:#2a3a2c;font-size:.69rem;margin-top:20px;line-height:1.7}
+
+/* ── TOOLBAR ── */
+#tb{position:fixed;inset:0 0 auto 0;height:44px;z-index:500;background:rgba(4,10,6,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(26,107,58,.35);display:flex;align-items:center;gap:4px;padding:0 12px;flex-wrap:nowrap;overflow-x:auto}
+#tb::-webkit-scrollbar{height:3px}
+.tbb{font-family:var(--fd);color:var(--gold);font-weight:700;font-size:.88rem;white-space:nowrap;margin-right:5px;flex-shrink:0}
+.tbs{width:1px;height:22px;background:rgba(255,255,255,.1);margin:0 3px;flex-shrink:0}
+.tbx{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#90b898;padding:4px 10px;border-radius:20px;cursor:pointer;font-size:.72rem;font-family:var(--fb);display:flex;align-items:center;gap:3px;transition:all .18s;white-space:nowrap;flex-shrink:0}
+.tbx:hover{background:rgba(26,107,58,.28);border-color:var(--ac);color:#fff}
+.tbx.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tbx:disabled{opacity:.35;cursor:not-allowed}
+.tbgap{flex:1}
+#pgi{color:#3a5040;font-size:.72rem;white-space:nowrap;font-family:var(--fm)}
+#pw{position:fixed;top:44px;left:0;right:0;height:3px;z-index:499;background:rgba(255,255,255,.04)}
+#pb{height:100%;background:linear-gradient(to right,var(--ac),var(--ac2));transition:width .4s;width:0%}
+
+/* ── BOOK ── */
+#main{position:fixed;inset:0;top:47px;display:flex;align-items:center;justify-content:center;padding:12px 18px 64px}
+.nw{position:relative;width:min(95vw,1440px);height:min(85vh,840px)}
+.nb{width:100%;height:100%;display:flex;position:relative;filter:drop-shadow(0 22px 60px rgba(0,0,0,.8));transform-style:preserve-3d}
+
+/* ── SPINE ── */
+.spine{position:absolute;left:50%;top:0;bottom:0;width:48px;transform:translateX(-50%);background:var(--spine);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:16px 0;box-shadow:inset 0 0 12px rgba(0,0,0,.3),0 0 10px rgba(0,0,0,.5)}
+.ring{width:50px;height:11px;border-radius:6px;background:linear-gradient(to bottom,#bbb,#555,#222,#666,#bbb);box-shadow:0 2px 5px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.15)}
+.slbl{writing-mode:vertical-rl;font-family:var(--fd);font-weight:700;font-size:.57rem;color:#5a3810;letter-spacing:2.5px;text-transform:uppercase;user-select:none}
+
+/* ── PAGES ── */
+.pa{flex:1;height:100%;position:relative;transform-style:preserve-3d;perspective:2600px}
+.page{width:50%;height:100%;position:absolute;top:0;padding:32px 46px 56px;overflow-y:auto;overflow-x:hidden;background:var(--paper);backface-visibility:hidden;scrollbar-width:thin;scrollbar-color:rgba(26,107,58,.3) transparent}
+.page::-webkit-scrollbar{width:4px}
+.page::-webkit-scrollbar-thumb{background:rgba(26,107,58,.3);border-radius:2px}
+.pL{left:0;transform-origin:right center;opacity:0;z-index:1;border-right:1px solid rgba(0,0,0,.07);box-shadow:inset -8px 0 22px rgba(0,0,0,.05),-2px 0 8px rgba(0,0,0,.2)}
+.pR{left:50%;transform-origin:left center;opacity:0;z-index:1;border-left:1px solid rgba(0,0,0,.07);box-shadow:inset 8px 0 22px rgba(0,0,0,.05),2px 0 8px rgba(0,0,0,.2)}
+.pL.on,.pR.on{opacity:1;z-index:5}
+
+/* LINED PAPER — texto siempre entre renglones, nunca encima */
+:root{--lh:36px}
+.lined{
+  background-image:repeating-linear-gradient(
+    transparent 0px,
+    transparent calc(var(--lh) - 1px),
+    rgba(26,107,58,.18) calc(var(--lh) - 1px),
+    rgba(26,107,58,.18) var(--lh)
+  );
+  background-size:100% var(--lh);
+  background-attachment:local;
+}
+.lined.pL::after{content:'';position:absolute;right:43px;top:0;bottom:0;width:2px;background:rgba(180,60,60,.35);pointer-events:none}
+.lined.pR::after{content:'';position:absolute;left:43px;top:0;bottom:0;width:2px;background:rgba(180,60,60,.35);pointer-events:none}
+/* El texto hereda el line-height del renglón; cajas y tablas conservan su propio ritmo */
+.lined p,.lined li,.lined h2,.lined h3,.lined h4{line-height:var(--lh);margin-bottom:0;padding-top:2px}
+.lined ul,.lined ol{padding-left:1.4rem;margin-bottom:0}
+.lined li{margin-bottom:0}
+.lined .fbox,.lined .note,.lined .warn,.lined .tip,
+.lined table,.lined .dash,.lined .ir{line-height:1.6}
+.lined .fbox *,.lined .note *,.lined .warn *,.lined .tip *,
+.lined table *,.lined .dash *,.lined .ir *{line-height:1.6}
+.graph{background-image:linear-gradient(rgba(26,107,58,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(26,107,58,.14) 1px,transparent 1px),linear-gradient(rgba(26,107,58,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(26,107,58,.05) 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px}
+
+.page::before{content:'Ramírez Espinosa · Mora Cardona';position:absolute;bottom:50%;left:50%;transform:translate(-50%,50%) rotate(-28deg);font-family:var(--fd);font-size:1rem;color:rgba(26,107,58,.035);white-space:nowrap;pointer-events:none;z-index:0;user-select:none;letter-spacing:2px}
+.pgn{position:absolute;bottom:18px;font-family:var(--fb);font-size:.77rem;color:var(--inkl);font-style:italic}
+.pL .pgn{left:24px}.pR .pgn{right:24px}
+.pgf{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:rgba(26,107,58,.3);white-space:nowrap;font-family:var(--fb)}
+
+/* ── FLIP ANIMATIONS ── */
+@keyframes fNO{0%{transform:rotateY(0deg);opacity:1;z-index:10}49%{transform:rotateY(-91deg);opacity:1;z-index:10}50%{transform:rotateY(-91deg);opacity:0;z-index:1}100%{transform:rotateY(-180deg);opacity:0;z-index:1}}
+@keyframes fNI{0%{transform:rotateY(180deg);opacity:0;z-index:1}49%{transform:rotateY(91deg);opacity:0;z-index:1}50%{transform:rotateY(91deg);opacity:1;z-index:10}100%{transform:rotateY(0deg);opacity:1;z-index:10}}
+@keyframes fPO{0%{transform:rotateY(0deg);opacity:1;z-index:10}49%{transform:rotateY(91deg);opacity:1;z-index:10}50%{transform:rotateY(91deg);opacity:0;z-index:1}100%{transform:rotateY(180deg);opacity:0;z-index:1}}
+@keyframes fPI{0%{transform:rotateY(-180deg);opacity:0;z-index:1}49%{transform:rotateY(-91deg);opacity:0;z-index:1}50%{transform:rotateY(-91deg);opacity:1;z-index:10}100%{transform:rotateY(0deg);opacity:1;z-index:10}}
+.aNO{animation:fNO var(--flip) cubic-bezier(.4,0,.2,1) forwards}
+.aNI{animation:fNI var(--flip) cubic-bezier(.4,0,.2,1) forwards}
+.aPO{animation:fPO var(--flip) cubic-bezier(.4,0,.2,1) forwards}
+.aPI{animation:fPI var(--flip) cubic-bezier(.4,0,.2,1) forwards}
+
+/* ── NAV BUTTONS ── */
+.nb-btn{position:absolute;bottom:-52px;background:linear-gradient(135deg,#0c1e10,#060c08);color:var(--gold);border:1px solid rgba(184,146,42,.45);padding:9px 24px;border-radius:4px;cursor:pointer;font-family:var(--fb);font-weight:700;font-size:.82rem;transition:all .22s;z-index:100;box-shadow:0 4px 15px rgba(0,0,0,.5)}
+.nb-btn:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px);background:#0e200c;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+.nb-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+#nprev{left:0}#nnext{right:0}#nidx{left:50%;transform:translateX(-50%);padding:9px 16px}
+
+/* ── TYPOGRAPHY ── */
+.ptit{font-family:var(--fh);font-size:2.1rem;color:var(--ink);text-align:center;margin:12px 0 5px;line-height:1.2}
+.psub{font-size:.86rem;color:var(--inkm);text-align:center;margin-bottom:7px}
+.paut{font-family:var(--fd);font-style:italic;text-align:center;color:var(--inkm);font-size:.89rem;margin-bottom:9px}
+h2{font-size:1.2rem;margin:14px 0 7px;color:var(--ac);border-bottom:2px solid var(--ac);padding-bottom:3px}
+h3{font-size:.97rem;margin:11px 0 5px;color:var(--ac2)}
+h4{font-size:.91rem;margin:8px 0 4px;color:var(--inkm)}
+p,li{font-size:.91rem;line-height:1.75;text-align:justify;margin-bottom:.6rem}
+ul,ol{padding-left:1.35rem}li{margin-bottom:3px}
+.hl{background:rgba(184,146,42,.22);padding:1px 4px;border-radius:3px}
+.h2{background:rgba(26,107,58,.15);padding:1px 4px;border-radius:3px}
+.h3{background:rgba(26,90,138,.15);padding:1px 4px;border-radius:3px}
+
+/* ── BOXES ── */
+.fbox{background:var(--paper2);border-left:4px solid var(--ac);border-radius:0 5px 5px 0;padding:10px 14px;margin:9px 0;font-size:1.07rem;text-align:center;box-shadow:0 2px 7px rgba(0,0,0,.05)}
+.note{background:rgba(184,146,42,.1);border:1px solid rgba(184,146,42,.4);border-radius:5px;padding:9px 12px;margin:9px 0;font-size:.84rem}
+.note strong{color:var(--ac2)}
+.warn{background:rgba(160,48,32,.08);border:1px solid rgba(160,48,32,.32);border-radius:5px;padding:9px 12px;margin:9px 0;font-size:.84rem}
+.warn strong{color:var(--danger)}
+.tip{background:rgba(26,107,58,.08);border:1px solid rgba(26,107,58,.32);border-radius:5px;padding:9px 12px;margin:9px 0;font-size:.84rem}
+.tip strong{color:var(--ac)}
+table{width:100%;border-collapse:collapse;margin:9px 0;font-size:.83rem}
+th{background:var(--ac);color:#fff;padding:7px 9px;font-family:var(--fb);font-weight:600}
+td{border-bottom:1px solid rgba(0,0,0,.08);padding:5px 8px}
+tr:nth-child(even) td{background:rgba(0,0,0,.025)}
+.illus{width:100%;display:block;margin:9px auto;border-radius:6px}
+hr.d{border:none;border-top:1px dashed rgba(0,0,0,.13);margin:11px 0}
+
+/* ── INDEX ── */
+.ir{display:flex;align-items:center;gap:7px;padding:6px 9px;margin-bottom:4px;border-radius:4px;cursor:pointer;border-left:3px solid transparent;transition:all .17s}
+.ir:hover{background:rgba(26,107,58,.1);border-left-color:var(--ac)}
+.in{font-family:var(--fm);font-size:.73rem;color:var(--inkl);min-width:24px}
+.it{font-size:.87rem;font-weight:600;flex:1}
+.id{flex:1;border-bottom:1px dotted rgba(0,0,0,.17);margin:0 7px}
+.ip{font-family:var(--fm);font-size:.73rem;color:var(--inkl)}
+
+/* ── DASHBOARD / SIMULATIONS ── */
+.dash{background:rgba(255,255,255,.88);border:1.5px solid #c0c8b0;border-radius:7px;padding:14px;margin:9px 0;box-shadow:0 5px 18px rgba(0,0,0,.06)}
+body.dm .dash{background:rgba(14,26,14,.9);border-color:#2a4028}
+.tl{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px}
+.sb{flex:1;min-width:68px;background:var(--paper2);padding:7px 9px;border-radius:5px;text-align:center;border-top:3px solid var(--ac)}
+.sv{font-size:1.1rem;font-weight:700;font-family:var(--fm);color:var(--ink)}
+.sl{font-size:.63rem;color:var(--inkl);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.ct{margin-bottom:10px}
+.ct label{display:flex;justify-content:space-between;font-family:var(--fb);font-weight:600;font-size:.79rem;margin-bottom:3px;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+.hbr{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.hb{flex:1;min-width:52px;padding:5px 4px;background:var(--ac);color:#fff;border:none;border-radius:3px;cursor:pointer;font-weight:700;font-size:.76rem;transition:all .17s;white-space:nowrap}
+.hb:hover,.hb.sel{background:#125028;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+.hb.ac2{background:var(--ac2)}.hb.ac2:hover,.hb.ac2.sel{background:#9a5c10}
+.hb.ac3{background:var(--ac3)}.hb.ac3:hover,.hb.ac3.sel{background:#124470}
+
+.cw{width:100%;height:220px;position:relative;margin-bottom:11px;background:rgba(255,255,255,.8);border-radius:5px;padding:7px;border:1px solid #d0d8c0}
+body.dm .cw{background:rgba(12,22,12,.85);border-color:#1e3020}
+canvas.scv{width:100%;display:block;background:#fff;border-radius:7px;border:1px solid #c0c8b0;margin-top:9px}
+body.dm canvas.scv{background:#0a1a0a;border-color:#1e3020}
+
+/* ── TUBE CANVAS ── */
+#tubeCanvas{width:100%;height:240px;display:block;border-radius:8px;border:1.5px solid #c0c8b0;background:#f8fdf8;margin:10px 0;cursor:pointer}
+body.dm #tubeCanvas{background:#0c180c;border-color:#1e3020}
+#tubeCanvas2{width:100%;height:240px;display:block;border-radius:8px;border:1.5px solid #c0c8b0;background:#f8fdf8;margin:10px 0}
+body.dm #tubeCanvas2{background:#0c180c;border-color:#1e3020}
+#pianoCanvas{width:100%;height:200px;display:block;border-radius:8px;border:1.5px solid #c0c8b0;background:#fff;margin:10px 0;cursor:pointer}
+#specCanvas{width:100%;height:220px;display:block;border-radius:8px;border:1.5px solid #c0c8b0;background:#0a1a0a;margin:10px 0}
+
+/* ── QUIZ ── */
+.qb{background:rgba(0,0,0,.03);border-radius:5px;padding:10px 11px;margin-bottom:8px;font-size:.84rem}
+.qb p{font-weight:700;margin-bottom:6px;font-size:.85rem}
+.qb label{display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:3px}
+.qr{margin-top:4px;font-size:.77rem;font-weight:700}
+.qbtn{width:100%;margin-top:9px;padding:8px;background:var(--ac);color:#fff;border:none;border-radius:4px;cursor:pointer;font-weight:700;font-size:.82rem}
+
+/* ── CHATBOT ── */
+#chat{position:fixed;bottom:74px;right:16px;z-index:600;display:flex;flex-direction:column;align-items:flex-end}
+.cfab{width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;border:2px solid rgba(255,255,255,.3);font-size:1.4rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.175,.885,.32,1.275)}
+.cfab:hover{transform:scale(1.1)}
+.cp{width:310px;height:415px;background:#fff;border-radius:10px;box-shadow:0 12px 38px rgba(0,0,0,.35);display:none;flex-direction:column;margin-bottom:10px;border:1px solid #ddd;overflow:hidden}
+.cp.open{display:flex}
+.ch2{background:var(--ink);color:#fff;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;font-size:.87rem}
+.cb{flex:1;padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;background:#f5f8f5;font-size:.83rem}
+.msg{padding:7px 11px;border-radius:13px;max-width:84%;line-height:1.4}
+.mai{background:var(--ac);color:#fff;align-self:flex-start;border-bottom-left-radius:2px}
+.mu{background:#e0e8e0;color:#222;align-self:flex-end;border-bottom-right-radius:2px}
+.ci{display:flex;padding:7px;border-top:1px solid #ddd;gap:5px;background:#fff}
+.ci input{flex:1;padding:6px 10px;border:1px solid #c8d8c8;border-radius:18px;font-size:.82rem;outline:none}
+.ci button{background:var(--ac);color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:.9rem}
+
+/* ── SEARCH ── */
+#so{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);display:none;align-items:flex-start;justify-content:center;padding-top:80px}
+#so.open{display:flex}
+.sb2{background:#fff;border-radius:8px;padding:17px;width:min(490px,90vw);box-shadow:0 20px 55px rgba(0,0,0,.5)}
+.sb2 input{width:100%;padding:9px 12px;border:2px solid var(--ac);border-radius:5px;font-size:.92rem;outline:none}
+#sr{margin-top:9px;max-height:290px;overflow-y:auto}
+.si{padding:8px 10px;border-radius:4px;cursor:pointer;border-left:3px solid transparent;margin-bottom:3px;font-size:.85rem}
+.si:hover{background:rgba(26,107,58,.1);border-left-color:var(--ac)}
+.sip{font-size:.7rem;color:#888;margin-top:1px}
+
+/* ── NOTES ── */
+#np{position:fixed;right:0;top:47px;bottom:0;width:252px;background:#f5fdf5;border-left:1px solid rgba(26,107,58,.35);transform:translateX(100%);transition:transform .3s;z-index:400;display:flex;flex-direction:column;padding:13px}
+#np.open{transform:translateX(0)}
+#np h4{font-family:var(--fd);margin-bottom:7px;font-size:.93rem}
+#ntx{flex:1;width:100%;resize:none;border:1px solid #c8d8c8;border-radius:4px;padding:8px;font-family:var(--fh);font-size:.92rem;line-height:1.6;background:#fff;outline:none}
+
+/* ── TIMER ── */
+#tw{position:fixed;bottom:74px;left:16px;z-index:400;background:rgba(4,10,4,.92);border:1px solid var(--gold);border-radius:5px;padding:7px 12px;font-family:var(--fm);color:var(--gold);font-size:.8rem;display:none}
+#tw.open{display:flex;align-items:center;gap:7px}
+
+/* ── COVER ── */
+.covL{background:linear-gradient(158deg,#040e06,#0c1e0e,#020803) !important}
+.covR{background:linear-gradient(205deg,#081408,#0a1c0a) !important}
+
+/* ── RESPONSIVE ── */
+@media(max-width:720px){.nw{width:99vw;height:74vh}.page{padding:16px 20px 48px}.pL{display:none}.pR{width:100%;left:0}.spine{display:none}p,li{font-size:.83rem}h2{font-size:1.01rem}}
+
+/* ── TONE BUTTON ── */
+.tone-btn{padding:6px 14px;background:var(--ac2);color:#fff;border:none;border-radius:4px;cursor:pointer;font-weight:700;font-size:.8rem;margin-top:5px;transition:all .2s}
+.tone-btn:hover{background:#9a5c10}
+.tone-btn.playing{background:#c0392b;animation:pulse .6s ease infinite alternate}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(192,57,43,.5)}to{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
+</style>
+</head>
+<body>
+
+<div id="splash">
+<div class="sc">
+<svg viewBox="0 0 500 56" style="width:100%;height:54px;margin-bottom:4px;overflow:visible">
+  <path d="M0 28 Q55 8 110 28 T220 28 T330 28 T440 28 T500 28" fill="none" stroke="rgba(26,107,58,.9)" stroke-width="2.5">
+    <animate attributeName="d" values="M0 28 Q55 8 110 28 T220 28 T330 28 T440 28 T500 28;M0 28 Q55 48 110 28 T220 28 T330 28 T440 28 T500 28;M0 28 Q55 8 110 28 T220 28 T330 28 T440 28 T500 28" dur="2.8s" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 28 Q55 48 110 28 T220 28 T330 28 T440 28 T500 28" fill="none" stroke="rgba(184,146,42,.55)" stroke-width="1.9">
+    <animate attributeName="d" values="M0 28 Q55 48 110 28 T220 28 T330 28 T440 28 T500 28;M0 28 Q55 8 110 28 T220 28 T330 28 T440 28 T500 28;M0 28 Q55 48 110 28 T220 28 T330 28 T440 28 T500 28" dur="2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 28 Q55 16 110 28 T220 28 T330 28 T440 28 T500 28" fill="none" stroke="rgba(26,90,138,.45)" stroke-width="1.3">
+    <animate attributeName="d" values="M0 28 Q55 16 110 28 T220 28 T330 28 T440 28 T500 28;M0 28 Q55 40 110 28 T220 28 T330 28 T440 28 T500 28;M0 28 Q55 16 110 28 T220 28 T330 28 T440 28 T500 28" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+</svg>
+<div class="slogo">&#127932;</div>
+<div class="st">Tubos Sonoros</div>
+<div class="ss">Acústica · Resonancia · Modos Normales<br>Tubo Abierto · Tubo Cerrado · Órganos y Flautas<br>Aplicaciones en Ingeniería Industrial</div>
+<div class="sa">Oscar Alejandro Ramírez Espinosa<br>Jeny Maritza Mora Cardona</div>
+<div class="sy">Cuaderno Digital Interactivo · 2026</div>
+<button id="btnO" onclick="openBook()">&#128218; Abrir Cuaderno</button>
+<div class="scp">© 2026 Oscar Alejandro Ramírez Espinosa y Jeny Maritza Mora Cardona.<br>Todos los derechos reservados.</div>
+</div>
+</div>
+
+<div id="tb">
+  <span class="tbb">&#127932; Tubos Sonoros</span>
+  <div class="tbs"></div>
+  <button class="tbx" id="tp" onclick="flip(-1)" disabled>&#9668; Anterior</button>
+  <button class="tbx" onclick="gIdx()">&#128203; Índice</button>
+  <button class="tbx" id="tn" onclick="flip(1)">Siguiente &#9658;</button>
+  <div class="tbs"></div>
+  <button class="tbx" onclick="tSrch()">&#128269; Buscar</button>
+  <button class="tbx" onclick="tNotes()">&#128221; Notas</button>
+  <button class="tbx" onclick="tTimer()">&#9200; Tiempo</button>
+  <button class="tbx" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">&#9974; Pantalla</button>
+  <div class="tbs"></div>
+  <button class="tbx" id="tdm" onclick="tDM()">&#127769; Oscuro</button>
+  <button class="tbx" onclick="window.print()">&#128424; Imprimir</button>
+  <button class="tbx" onclick="doShot()">&#128247; Captura</button>
+  <button class="tbx" onclick="dlHTML()" style="background:rgba(26,107,58,.25);border-color:rgba(26,107,58,.6);color:#90e8a0;">&#11015; Descargar</button>
+  <div class="tbgap"></div>
+  <span id="pgi">Portada</span>
+</div>
+<div id="pw"><div id="pb"></div></div>
+
+<div id="main">
+<div class="nw">
+<div class="nb" id="nbc">
+<div class="spine" id="spn"><span class="slbl">Tubos Sonoros · 2026</span></div>
+<div class="pa">
+
+<!-- SPREAD 0 -->
+<div class="page pL covL on" id="s0L" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <svg viewBox="0 0 300 340" width="230" style="margin-bottom:12px;">
+    <!-- Tube open both ends -->
+    <rect x="40" y="60" width="220" height="44" rx="3" fill="none" stroke="rgba(26,107,58,.7)" stroke-width="2.5"/>
+    <!-- Standing wave in open tube (n=3) -->
+    <path d="M40 82 Q95 50 150 82 T260 82" fill="none" stroke="rgba(26,107,58,.9)" stroke-width="2">
+      <animate attributeName="d" values="M40 82 Q95 50 150 82 T260 82;M40 82 Q95 114 150 82 T260 82;M40 82 Q95 50 150 82 T260 82" dur="1.8s" repeatCount="indefinite"/>
+    </path>
+    <!-- Tube closed one end -->
+    <rect x="40" y="150" width="220" height="44" rx="3" fill="none" stroke="rgba(184,146,42,.7)" stroke-width="2.5"/>
+    <rect x="40" y="150" width="10" height="44" fill="rgba(184,146,42,.35)" rx="2"/>
+    <path d="M50 172 Q105 148 160 172 T260 172" fill="none" stroke="rgba(184,146,42,.9)" stroke-width="2">
+      <animate attributeName="d" values="M50 172 Q105 148 160 172 T260 172;M50 172 Q105 196 160 172 T260 172;M50 172 Q105 148 160 172 T260 172" dur="2.2s" repeatCount="indefinite"/>
+    </path>
+    <!-- Pressure nodes marks -->
+    <circle cx="40" cy="82" r="4" fill="rgba(26,107,58,.8)"><animate attributeName="r" values="4;6;4" dur="1.8s" repeatCount="indefinite"/></circle>
+    <circle cx="150" cy="82" r="4" fill="rgba(184,146,42,.8)"/>
+    <circle cx="260" cy="82" r="4" fill="rgba(26,107,58,.8)"><animate attributeName="r" values="4;6;4" dur="1.8s" repeatCount="indefinite"/></circle>
+    <!-- Labels -->
+    <text x="150" y="30" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(26,107,58,.7)">Tubo Abierto — Extremo libre</text>
+    <text x="150" y="128" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(184,146,42,.7)">Tubo Cerrado — Extremo fijo</text>
+    <!-- Spectrum bars -->
+    <rect x="50" y="270" width="18" height="40" rx="2" fill="rgba(26,107,58,.8)"/>
+    <rect x="80" y="285" width="18" height="25" rx="2" fill="rgba(26,107,58,.6)"/>
+    <rect x="110" y="260" width="18" height="50" rx="2" fill="rgba(26,107,58,.9)"/>
+    <rect x="140" y="278" width="18" height="32" rx="2" fill="rgba(184,146,42,.7)"/>
+    <rect x="170" y="268" width="18" height="42" rx="2" fill="rgba(184,146,42,.85)"/>
+    <rect x="200" y="282" width="18" height="28" rx="2" fill="rgba(26,90,138,.7)"/>
+    <rect x="230" y="272" width="18" height="38" rx="2" fill="rgba(26,90,138,.85)"/>
+    <text x="150" y="326" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(26,107,58,.5)">Espectro de Armónicos</text>
+  </svg>
+  <div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:1.85rem;font-weight:900;text-align:center;line-height:1.2;">Tubos Sonoros</div>
+  <div style="color:#3a6040;font-size:.78rem;text-align:center;margin:9px 0 14px;line-height:1.5;">Resonancia · Armónicos · Acústica<br><span style="color:#1e2e20;">Ingeniería Industrial · 2026</span></div>
+  <div class="pgn" style="color:rgba(184,146,42,.4);">i</div>
+</div>
+
+<div class="page pR covR on" id="s0R" style="display:flex;flex-direction:column;justify-content:center;">
+  <div style="border:1.5px solid rgba(184,146,42,.45);border-radius:4px;padding:22px;margin:16px;text-align:center;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.42rem;font-weight:700;color:var(--ac);margin-bottom:13px;">Créditos</div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:.97rem;color:#6a9870;margin-bottom:4px;">Oscar Alejandro Ramírez Espinosa</div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:.97rem;color:#6a9870;margin-bottom:16px;">Jeny Maritza Mora Cardona</div>
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,.06);margin-bottom:12px;">
+    <p style="font-size:.79rem;color:#4a6a50;text-align:center;line-height:1.7;">Cuaderno digital interactivo para el estudio de los <strong style="color:#6a9870;">Tubos Sonoros</strong> en Ingeniería Industrial.<br><br>Incluye fundamentos de acústica, simulaciones animadas de ondas estacionarias en tubos abiertos y cerrados, calculadora de armónicos, piano virtual interactivo con síntesis de audio, espectro de frecuencias y aplicaciones industriales.</p>
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,.06);margin:12px 0;">
+    <div style="font-size:.68rem;color:#2a3a2c;line-height:1.8;">© 2026 Oscar Alejandro Ramírez Espinosa<br>y Jeny Maritza Mora Cardona.<br>Todos los derechos reservados.</div>
+  </div>
+  <div class="pgn" style="color:rgba(184,146,42,.4);">ii</div>
+</div>
+
+<!-- SPREAD 1 -->
+<div class="page pL lined" id="s1L">
+  <h2 style="margin-top:5px;">Índice de Contenidos</h2>
+  <div class="ir" onclick="gSpread(2)"><span class="in">01</span><span class="it">Naturaleza del Sonido en Tubos</span><span class="id"></span><span class="ip">1</span></div>
+  <div class="ir" onclick="gSpread(2)"><span class="in">02</span><span class="it">Ondas Estacionarias — Nodos y Antinodos</span><span class="id"></span><span class="ip">2</span></div>
+  <div class="ir" onclick="gSpread(3)"><span class="in">03</span><span class="it">Tubo Abierto en Ambos Extremos</span><span class="id"></span><span class="ip">3</span></div>
+  <div class="ir" onclick="gSpread(3)"><span class="in">04</span><span class="it">Tubo Cerrado en Un Extremo</span><span class="id"></span><span class="ip">4</span></div>
+  <div class="ir" onclick="gSpread(4)"><span class="in">05</span><span class="it">Simulación Interactiva — Tubo Abierto</span><span class="id"></span><span class="ip">5</span></div>
+  <div class="ir" onclick="gSpread(4)"><span class="in">06</span><span class="it">Simulación Interactiva — Tubo Cerrado</span><span class="id"></span><span class="ip">6</span></div>
+  <div class="ir" onclick="gSpread(5)"><span class="in">07</span><span class="it">Calculadora de Frecuencias de Resonancia</span><span class="id"></span><span class="ip">7</span></div>
+  <div class="ir" onclick="gSpread(5)"><span class="in">08</span><span class="it">Piano Virtual — Síntesis de Audio</span><span class="id"></span><span class="ip">8</span></div>
+  <div class="ir" onclick="gSpread(6)"><span class="in">09</span><span class="it">Espectro de Armónicos</span><span class="id"></span><span class="ip">9</span></div>
+  <div class="ir" onclick="gSpread(6)"><span class="in">10</span><span class="it">Efecto Doppler en Tubos</span><span class="id"></span><span class="ip">10</span></div>
+  <div class="ir" onclick="gSpread(7)"><span class="in">11</span><span class="it">Corrección de Extremo y Temperatura</span><span class="id"></span><span class="ip">11</span></div>
+  <div class="ir" onclick="gSpread(7)"><span class="in">12</span><span class="it">Aplicaciones en Ingeniería Industrial</span><span class="id"></span><span class="ip">12</span></div>
+  <div class="ir" onclick="gSpread(8)"><span class="in">13</span><span class="it">Autoevaluación</span><span class="id"></span><span class="ip">13</span></div>
+  <div class="ir" onclick="gSpread(8)"><span class="in">14</span><span class="it">Glosario y Referencias</span><span class="id"></span><span class="ip">14</span></div>
+  <div class="pgn">iii</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<div class="page pR lined" id="s1R">
+  <div class="ptit">Tubos Sonoros</div>
+  <div class="paut">Oscar Alejandro Ramírez Espinosa · Jeny Maritza Mora Cardona</div>
+  <div class="psub">Resonancia · Armónicos · Tubo Abierto · Tubo Cerrado · Ingeniería Industrial · 2026</div>
+  <hr class="d">
+  <svg class="illus" viewBox="0 0 440 150" style="height:140px;">
+    <text x="220" y="14" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#3a5040">Modos de Resonancia en Tubos</text>
+    <!-- Tube abierto n=1 -->
+    <rect x="20" y="24" width="180" height="30" rx="2" fill="none" stroke="rgba(26,107,58,.6)" stroke-width="1.5"/>
+    <path d="M20 39 Q110 22 200 39" fill="none" stroke="rgba(26,107,58,.9)" stroke-width="2.2">
+      <animate attributeName="d" values="M20 39 Q110 22 200 39;M20 39 Q110 56 200 39;M20 39 Q110 22 200 39" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <text x="110" y="68" text-anchor="middle" font-size="9" fill="rgba(26,107,58,.9)" font-family="DM Sans,sans-serif">Tubo Abierto n=1: f₁=v/2L</text>
+    <!-- Tube cerrado n=1 -->
+    <rect x="240" y="24" width="180" height="30" rx="2" fill="none" stroke="rgba(184,146,42,.6)" stroke-width="1.5"/>
+    <rect x="240" y="24" width="8" height="30" fill="rgba(184,146,42,.3)" rx="1"/>
+    <path d="M248 39 Q344 22 420 39" fill="none" stroke="rgba(184,146,42,.9)" stroke-width="2.2">
+      <animate attributeName="d" values="M248 39 Q344 22 420 39;M248 39 Q344 56 420 39;M248 39 Q344 22 420 39" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <text x="330" y="68" text-anchor="middle" font-size="9" fill="rgba(184,146,42,.9)" font-family="DM Sans,sans-serif">Tubo Cerrado n=1: f₁=v/4L</text>
+    <!-- Harmonic comparison -->
+    <text x="220" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#3a5040" font-family="DM Sans,sans-serif">Comparación de Series de Armónicos</text>
+    <rect x="20" y="98" width="20" height="36" rx="2" fill="rgba(26,107,58,.8)"/>
+    <rect x="48" y="108" width="20" height="26" rx="2" fill="rgba(26,107,58,.6)"/>
+    <rect x="76" y="98" width="20" height="36" rx="2" fill="rgba(26,107,58,.7)"/>
+    <rect x="104" y="103" width="20" height="31" rx="2" fill="rgba(26,107,58,.5)"/>
+    <text x="110" y="146" text-anchor="middle" font-size="8" fill="rgba(26,107,58,.8)" font-family="DM Sans">Abierto: 1ª,2ª,3ª…</text>
+    <rect x="240" y="98" width="20" height="36" rx="2" fill="rgba(184,146,42,.8)"/>
+    <rect x="268" y="112" width="20" height="22" rx="2" fill="rgba(184,146,42,.4)"/>
+    <rect x="296" y="103" width="20" height="31" rx="2" fill="rgba(184,146,42,.7)"/>
+    <rect x="324" y="113" width="20" height="21" rx="2" fill="rgba(184,146,42,.4)"/>
+    <text x="310" y="146" text-anchor="middle" font-size="8" fill="rgba(184,146,42,.8)" font-family="DM Sans">Cerrado: 1ª,3ª,5ª…</text>
+  </svg>
+  <div class="note">
+    <strong>🎯 Objetivo:</strong> Comprender la física de los tubos sonoros — la formación de ondas estacionarias, las series de armónicos y las frecuencias de resonancia — con aplicaciones en acústica, instrumentos musicales e ingeniería industrial.
+  </div>
+  <div class="tip">
+    <strong>🗺 Cómo navegar:</strong> Usa ◀ ▶ o las teclas de flecha. Los paneles izquierdos tienen teoría; los derechos, simulaciones interactivas. El chatbot responde dudas específicas.
+  </div>
+  <div class="pgn">iv</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<!-- SPREAD 2 -->
+<div class="page pL lined" id="s2L">
+  <h2>1. Naturaleza del Sonido en Tubos</h2>
+  <p>El sonido es una <span class="hl"><strong>onda mecánica longitudinal</strong></span> de presión y desplazamiento de partículas que se propaga en medios elásticos. En un tubo, el sonido viaja como variaciones periódicas de presión a lo largo del eje.</p>
+  <div class="fbox">\[ v_s = \sqrt{\frac{B}{\rho}} = \sqrt{\frac{\gamma P_0}{\rho}} \approx 331 + 0.6T \;\; \text{(m/s)} \]</div>
+  <p>donde \(B\) es el módulo de compresibilidad, \(\rho\) la densidad, \(\gamma\) la razón de calores específicos (\(\approx1.4\) para aire), \(P_0\) la presión y \(T\) la temperatura en °C.</p>
+  <h3>1.1 Variables del Campo Sonoro</h3>
+  <p>En un tubo existen dos campos conjugados que describen la onda:</p>
+  <ul>
+    <li><span class="h2"><strong>Desplazamiento de partículas</strong></span> \(u(x,t)\): máximo en extremos libres (<em>antinodos de desplazamiento</em>).</li>
+    <li><span class="hl"><strong>Presión acústica</strong></span> \(p(x,t)\): máxima en extremos fijos (<em>antinodos de presión</em>).</li>
+  </ul>
+  <div class="fbox">\[ p(x,t) = -B\frac{\partial u}{\partial x}, \quad u \text{ y } p \text{ desfasados 90°} \]</div>
+  <h3>1.2 Condiciones de Contorno</h3>
+  <table>
+    <thead><tr><th>Tipo de extremo</th><th>Desplazamiento u</th><th>Presión p</th></tr></thead>
+    <tbody>
+      <tr><td>Abierto (libre)</td><td>Antinodo (máx)</td><td>Nodo (cero)</td></tr>
+      <tr><td>Cerrado (rígido)</td><td>Nodo (cero)</td><td>Antinodo (máx)</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <strong>📐 Velocidad del sonido en aire a 20°C:</strong> \(v_s \approx 343\) m/s. A 0°C: \(v_s \approx 331\) m/s. La velocidad aumenta ~0.6 m/s por cada grado Celsius.
+  </div>
+  <div class="warn">
+    <strong>⚠️ Ojo:</strong> Los extremos abiertos NO son perfectamente libres en la práctica. Existe una pequeña <em>corrección de extremo</em> \(\Delta L \approx 0.61r\) (donde r es el radio) que debe sumarse a la longitud efectiva del tubo.
+  </div>
+  <div class="pgn">1</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<div class="page pR lined" id="s2R">
+  <h2>2. Ondas Estacionarias — Nodos y Antinodos</h2>
+  <p>Cuando una onda sonora en un tubo se refleja en sus extremos y se superpone con la onda incidente, se forma una <span class="hl"><strong>onda estacionaria</strong></span>. Esta no transporta energía neta; la energía oscila entre energía cinética (antinodos de desplazamiento) y energía potencial (antinodos de presión).</p>
+  <div class="fbox">\[ u(x,t) = 2A\cos(kx)\cos(\omega t) \]</div>
+  <p>Los <span class="h2"><strong>nodos</strong></span> son puntos de desplazamiento nulo permanente (\(\cos kx = 0\)), separados \(\lambda/2\). Los <span class="hl"><strong>antinodos</strong></span> son puntos de desplazamiento máximo, también separados \(\lambda/2\), pero desplazados \(\lambda/4\) de los nodos.</p>
+  <svg class="illus" viewBox="0 0 420 160" style="height:148px;background:var(--paper2);border-radius:7px;">
+    <text x="210" y="15" text-anchor="middle" font-size="10" font-weight="700" font-family="DM Sans,sans-serif" fill="#3a5040">Onda Estacionaria — Nodos y Antinodos</text>
+    <!-- Wave -->
+    <path d="M20 85 Q75 45 130 85 T240 85 T350 85 T410 85" fill="none" stroke="rgba(26,107,58,.9)" stroke-width="2.5">
+      <animate attributeName="d" values="M20 85 Q75 45 130 85 T240 85 T350 85 T410 85;M20 85 Q75 125 130 85 T240 85 T350 85 T410 85;M20 85 Q75 45 130 85 T240 85 T350 85 T410 85" dur="2s" repeatCount="indefinite"/>
+    </path>
+    <line x1="20" y1="85" x2="410" y2="85" stroke="rgba(0,0,0,.15)" stroke-width="1" stroke-dasharray="4,4"/>
+    <!-- Nodos (x=20,130,240,350) -->
+    <circle cx="20" cy="85" r="6" fill="rgba(160,48,32,.8)"/>
+    <circle cx="130" cy="85" r="6" fill="rgba(160,48,32,.8)"/>
+    <circle cx="240" cy="85" r="6" fill="rgba(160,48,32,.8)"/>
+    <circle cx="350" cy="85" r="6" fill="rgba(160,48,32,.8)"/>
+    <!-- Antinodos (x=75,185,295) -->
+    <circle cx="75" cy="85" r="7" fill="rgba(26,107,58,.85)"><animate attributeName="r" values="7;9;7" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="185" cy="85" r="7" fill="rgba(26,107,58,.85)"><animate attributeName="r" values="7;9;7" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="295" cy="85" r="7" fill="rgba(26,107,58,.85)"><animate attributeName="r" values="7;9;7" dur="2s" repeatCount="indefinite"/></circle>
+    <!-- Labels -->
+    <text x="20" y="110" text-anchor="middle" font-size="8" fill="rgba(160,48,32,.9)" font-family="DM Sans">N</text>
+    <text x="130" y="110" text-anchor="middle" font-size="8" fill="rgba(160,48,32,.9)" font-family="DM Sans">N</text>
+    <text x="75" y="110" text-anchor="middle" font-size="8" fill="rgba(26,107,58,.9)" font-family="DM Sans">AN</text>
+    <text x="185" y="110" text-anchor="middle" font-size="8" fill="rgba(26,107,58,.9)" font-family="DM Sans">AN</text>
+    <text x="20" y="144" text-anchor="middle" font-size="8" fill="#888" font-family="DM Sans">x=0</text>
+    <text x="130" y="144" text-anchor="middle" font-size="8" fill="#888" font-family="DM Sans">λ/2</text>
+    <text x="240" y="144" text-anchor="middle" font-size="8" fill="#888" font-family="DM Sans">λ</text>
+    <text x="350" y="144" text-anchor="middle" font-size="8" fill="#888" font-family="DM Sans">3λ/2</text>
+    <text x="8" y="85" text-anchor="start" font-size="8" fill="rgba(160,48,32,.8)" font-family="DM Sans">N</text>
+    <text x="8" y="75" text-anchor="start" font-size="8" fill="rgba(26,107,58,.8)" font-family="DM Sans">AN</text>
+  </svg>
+  <div class="fbox">\[ \lambda_n = \frac{2L}{n} \quad\Rightarrow\quad f_n = n\frac{v_s}{2L} \quad (n=1,2,3,\ldots) \]</div>
+  <div class="tip">
+    <strong>🎵 Resonancia:</strong> La resonancia ocurre cuando la frecuencia de la fuente coincide con una de las frecuencias naturales del tubo. La amplitud crece considerablemente. Es el principio de todos los instrumentos de viento.
+  </div>
+  <div class="pgn">2</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<!-- SPREAD 3 -->
+<div class="page pL lined" id="s3L">
+  <h2>3. Tubo Abierto en Ambos Extremos</h2>
+  <p>En un tubo abierto, <strong>ambos extremos son antinodos de desplazamiento</strong> (nodos de presión). Para que se forme una onda estacionaria, la longitud \(L\) debe contener un número entero de semilongitudes de onda:</p>
+  <div class="fbox">\[ L = n\frac{\lambda_n}{2} \quad \Rightarrow \quad \lambda_n = \frac{2L}{n}, \quad n = 1, 2, 3, \ldots \]</div>
+  <div class="fbox">\[ f_n = n\frac{v_s}{2L} = n \cdot f_1 \]</div>
+  <p>donde \(f_1 = v_s/2L\) es la <span class="hl"><strong>frecuencia fundamental</strong></span>. Los armónicos son \(f_1, 2f_1, 3f_1, 4f_1, \ldots\) — todos los enteros positivos.</p>
+  <svg class="illus" viewBox="0 0 400 180" style="height:170px;background:var(--paper3);border-radius:7px;">
+    <text x="200" y="15" text-anchor="middle" font-size="10" font-weight="700" font-family="DM Sans,sans-serif" fill="#1a6b3a">Armónicos del Tubo Abierto</text>
+    <!-- n=1 -->
+    <rect x="20" y="24" width="220" height="22" rx="2" fill="none" stroke="rgba(26,107,58,.6)" stroke-width="1.5"/>
+    <path d="M20 35 Q130 20 240 35" fill="none" stroke="rgba(26,107,58,.9)" stroke-width="2"/>
+    <text x="252" y="39" font-size="9" fill="#1a6b3a" font-family="DM Sans,sans-serif">n=1 f₁=v/2L</text>
+    <!-- n=2 -->
+    <rect x="20" y="60" width="220" height="22" rx="2" fill="none" stroke="rgba(26,107,58,.6)" stroke-width="1.5"/>
+    <path d="M20 71 Q75 56 130 71 T240 71" fill="none" stroke="rgba(26,107,58,.9)" stroke-width="2"/>
+    <text x="252" y="75" font-size="9" fill="#1a6b3a" font-family="DM Sans,sans-serif">n=2 f₂=v/L</text>
+    <!-- n=3 -->
+    <rect x="20" y="96" width="220" height="22" rx="2" fill="none" stroke="rgba(26,107,58,.6)" stroke-width="1.5"/>
+    <path d="M20 107 Q57 92 93 107 T167 107 T240 107" fill="none" stroke="rgba(26,107,58,.9)" stroke-width="2"/>
+    <text x="252" y="111" font-size="9" fill="#1a6b3a" font-family="DM Sans,sans-serif">n=3 f₃=3v/2L</text>
+    <!-- n=4 -->
+    <rect x="20" y="132" width="220" height="22" rx="2" fill="none" stroke="rgba(26,107,58,.55)" stroke-width="1.5"/>
+    <path d="M20 143 Q47 130 75 143 T130 143 T185 143 T240 143" fill="none" stroke="rgba(26,107,58,.8)" stroke-width="2"/>
+    <text x="252" y="147" font-size="9" fill="#1a6b3a" font-family="DM Sans,sans-serif">n=4 f₄=2v/L</text>
+    <!-- Antinode markers -->
+    <circle cx="20" cy="35" r="4" fill="rgba(26,107,58,.8)"/>
+    <circle cx="240" cy="35" r="4" fill="rgba(26,107,58,.8)"/>
+    <circle cx="130" cy="35" r="3" fill="rgba(160,48,32,.6)"/>
+    <text x="200" y="172" text-anchor="end" font-size="8" fill="#888" font-family="DM Sans">AN=antinodo  N=nodo</text>
+  </svg>
+  <div class="note">
+    <strong>Serie completa:</strong> El tubo abierto produce <em>todos</em> los armónicos enteros: 1°, 2°, 3°, 4°... Por eso tiene un timbre más brillante y rico en comparación con el tubo cerrado.
+  </div>
+  <div class="pgn">3</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<div class="page pR lined" id="s3R">
+  <h2>4. Tubo Cerrado en Un Extremo</h2>
+  <p>En un tubo cerrado en un extremo, ese extremo es <strong>nodo de desplazamiento</strong> (antinodo de presión) y el extremo abierto es <strong>antinodo de desplazamiento</strong>. La condición de onda estacionaria exige:</p>
+  <div class="fbox">\[ L = (2n-1)\frac{\lambda_n}{4} \quad \Rightarrow \quad \lambda_n = \frac{4L}{2n-1} \]</div>
+  <div class="fbox">\[ f_n = (2n-1)\frac{v_s}{4L} = (2n-1) \cdot f_1, \quad n = 1,2,3,\ldots \]</div>
+  <p>Solo existen armónicos <span class="hl"><strong>impares</strong></span>: \(f_1, 3f_1, 5f_1, 7f_1, \ldots\) La frecuencia fundamental es \(f_1 = v_s/4L\), la mitad del tubo abierto equivalente.</p>
+  <svg class="illus" viewBox="0 0 400 180" style="height:170px;background:var(--paper2);border-radius:7px;">
+    <text x="200" y="15" text-anchor="middle" font-size="10" font-weight="700" font-family="DM Sans,sans-serif" fill="#c87c18">Armónicos del Tubo Cerrado (solo impares)</text>
+    <!-- n=1 -->
+    <rect x="10" y="24" width="230" height="22" rx="2" fill="none" stroke="rgba(184,146,42,.6)" stroke-width="1.5"/>
+    <rect x="10" y="24" width="8" height="22" fill="rgba(184,146,42,.35)" rx="1"/>
+    <path d="M18 35 Q130 20 240 35" fill="none" stroke="rgba(184,146,42,.9)" stroke-width="2"/>
+    <text x="252" y="39" font-size="9" fill="#c87c18" font-family="DM Sans,sans-serif">n=1 f₁=v/4L</text>
+    <!-- n=2 (3rd harmonic) -->
+    <rect x="10" y="60" width="230" height="22" rx="2" fill="none" stroke="rgba(184,146,42,.6)" stroke-width="1.5"/>
+    <rect x="10" y="60" width="8" height="22" fill="rgba(184,146,42,.35)" rx="1"/>
+    <path d="M18 71 Q91 55 163 71 T240 71" fill="none" stroke="rgba(184,146,42,.9)" stroke-width="2"/>
+    <text x="252" y="75" font-size="9" fill="#c87c18" font-family="DM Sans,sans-serif">n=2 f₃=3v/4L</text>
+    <!-- n=3 (5th harmonic) -->
+    <rect x="10" y="96" width="230" height="22" rx="2" fill="none" stroke="rgba(184,146,42,.6)" stroke-width="1.5"/>
+    <rect x="10" y="96" width="8" height="22" fill="rgba(184,146,42,.35)" rx="1"/>
+    <path d="M18 107 Q64 91 110 107 T202 107 T240 107" fill="none" stroke="rgba(184,146,42,.9)" stroke-width="2"/>
+    <text x="252" y="111" font-size="9" fill="#c87c18" font-family="DM Sans,sans-serif">n=3 f₅=5v/4L</text>
+    <!-- n=4 (7th harmonic) -->
+    <rect x="10" y="132" width="230" height="22" rx="2" fill="none" stroke="rgba(184,146,42,.55)" stroke-width="1.5"/>
+    <rect x="10" y="132" width="8" height="22" fill="rgba(184,146,42,.25)" rx="1"/>
+    <path d="M18 143 Q50 129 82 143 T146 143 T210 143 T240 143" fill="none" stroke="rgba(184,146,42,.75)" stroke-width="2"/>
+    <text x="252" y="147" font-size="9" fill="#c87c18" font-family="DM Sans,sans-serif">n=4 f₇=7v/4L</text>
+    <!-- Node marker at closed end -->
+    <circle cx="18" cy="35" r="4" fill="rgba(160,48,32,.8)"/>
+    <circle cx="18" cy="71" r="4" fill="rgba(160,48,32,.8)"/>
+    <text x="200" y="172" text-anchor="end" font-size="8" fill="#888" font-family="DM Sans">Solo armónicos impares: 1, 3, 5, 7...</text>
+  </svg>
+  <table>
+    <thead><tr><th>Característica</th><th>Tubo Abierto</th><th>Tubo Cerrado</th></tr></thead>
+    <tbody>
+      <tr><td>Extremos</td><td>2 antinodos</td><td>1 nodo + 1 antinodo</td></tr>
+      <tr><td>Fundamental f₁</td><td>v/2L</td><td>v/4L</td></tr>
+      <tr><td>Armónicos</td><td>Todos: 1,2,3,4…</td><td>Solo impares: 1,3,5…</td></tr>
+      <tr><td>Timbre</td><td>Brillante, rico</td><td>Más oscuro, hueco</td></tr>
+    </tbody>
+  </table>
+  <div class="pgn">4</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<!-- SPREAD 4 -->
+<div class="page pL graph" id="s4L">
+  <h2>5. Simulación — Tubo Abierto</h2>
+  <p style="font-size:.82rem;color:var(--inkm);">Arrastra el slider para cambiar el armónico. Haz clic en el canvas para escuchar el tono. Observa los nodos (N) y antinodos (AN).</p>
+  <canvas id="tubeCanvas"></canvas>
+  <div class="dash" style="padding:11px;">
+    <div class="tl">
+      <div class="sb"><div class="sv" id="vAn">1</div><div class="sl">Armónico n</div></div>
+      <div class="sb"><div class="sv" id="vAf">172</div><div class="sl">f (Hz)</div></div>
+      <div class="sb"><div class="sv" id="vAl">1.00</div><div class="sl">L (m)</div></div>
+      <div class="sb"><div class="sv" id="vAlam">2.00</div><div class="sl">λ (m)</div></div>
+    </div>
+    <div class="ct">
+      <label>Longitud del tubo L (m) <span id="lAL">1.00 m</span></label>
+      <input type="range" id="sAL" min="0.2" max="3" step="0.05" value="1" oninput="updTubeA()">
+    </div>
+    <div class="ct">
+      <label>Temperatura T (°C) <span id="lAT">20 °C</span></label>
+      <input type="range" id="sAT" min="-10" max="60" step="1" value="20" oninput="updTubeA()">
+    </div>
+    <div class="hbr">
+      <button class="hb sel" id="hbA1" onclick="setAHarm(1)">n=1</button>
+      <button class="hb" id="hbA2" onclick="setAHarm(2)">n=2</button>
+      <button class="hb" id="hbA3" onclick="setAHarm(3)">n=3</button>
+      <button class="hb" id="hbA4" onclick="setAHarm(4)">n=4</button>
+      <button class="hb" id="hbA5" onclick="setAHarm(5)">n=5</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button class="tone-btn" id="btnTA" onclick="playTube('open')">&#9654; Escuchar Tono</button>
+      <label style="display:flex;align-items:center;gap:5px;font-size:.79rem;font-weight:600;">
+        <input type="checkbox" id="chkAP" onchange="updTubeA()"> Mostrar presión
+      </label>
+    </div>
+  </div>
+  <div class="pgn">5</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<div class="page pR graph" id="s4R">
+  <h2>6. Simulación — Tubo Cerrado</h2>
+  <p style="font-size:.82rem;color:var(--inkm);">Solo se forman armónicos impares. El extremo izquierdo (cerrado) siempre es nodo de desplazamiento. Haz clic para escuchar el tono.</p>
+  <canvas id="tubeCanvas2"></canvas>
+  <div class="dash" style="padding:11px;">
+    <div class="tl">
+      <div class="sb"><div class="sv" id="vCn">1</div><div class="sl">Armónico n</div></div>
+      <div class="sb"><div class="sv" id="vCf">86</div><div class="sl">f (Hz)</div></div>
+      <div class="sb"><div class="sv" id="vCl">1.00</div><div class="sl">L (m)</div></div>
+      <div class="sb"><div class="sv" id="vClam">4.00</div><div class="sl">λ (m)</div></div>
+    </div>
+    <div class="ct">
+      <label>Longitud del tubo L (m) <span id="lCL">1.00 m</span></label>
+      <input type="range" id="sCL" min="0.2" max="3" step="0.05" value="1" oninput="updTubeC()">
+    </div>
+    <div class="ct">
+      <label>Temperatura T (°C) <span id="lCT">20 °C</span></label>
+      <input type="range" id="sCT" min="-10" max="60" step="1" value="20" oninput="updTubeC()">
+    </div>
+    <div class="hbr">
+      <button class="hb ac2 sel" id="hbC1" onclick="setCHarm(1)">n=1 (1°)</button>
+      <button class="hb ac2" id="hbC2" onclick="setCHarm(2)">n=2 (3°)</button>
+      <button class="hb ac2" id="hbC3" onclick="setCHarm(3)">n=3 (5°)</button>
+      <button class="hb ac2" id="hbC4" onclick="setCHarm(4)">n=4 (7°)</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button class="tone-btn" id="btnTC" onclick="playTube('closed')">&#9654; Escuchar Tono</button>
+      <label style="display:flex;align-items:center;gap:5px;font-size:.79rem;font-weight:600;">
+        <input type="checkbox" id="chkCP" onchange="updTubeC()"> Mostrar presión
+      </label>
+    </div>
+  </div>
+  <div class="pgn">6</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<!-- SPREAD 5 -->
+<div class="page pL lined" id="s5L">
+  <h2>7. Calculadora de Frecuencias de Resonancia</h2>
+  <p style="font-size:.83rem;color:var(--inkm);">Introduce los parámetros del tubo y obtén todas las frecuencias de resonancia calculadas automáticamente.</p>
+  <div class="dash">
+    <div class="ct">
+      <label>Longitud L (m) <span id="lCaL">1.00 m</span></label>
+      <input type="range" id="sCaL" min="0.1" max="5" step="0.05" value="1" oninput="updCalc()">
+    </div>
+    <div class="ct">
+      <label>Temperatura T (°C) <span id="lCaT">20 °C</span></label>
+      <input type="range" id="sCaT" min="-20" max="80" step="1" value="20" oninput="updCalc()">
+    </div>
+    <div class="ct">
+      <label>Radio r (cm) <span id="lCaR">3 cm</span></label>
+      <input type="range" id="sCaR" min="0.5" max="10" step="0.5" value="3" oninput="updCalc()">
+    </div>
+    <div class="hbr">
+      <button class="hb sel" id="caTypeA" onclick="setCaType('open',this)">Tubo Abierto</button>
+      <button class="hb ac2" id="caTypeC" onclick="setCaType('closed',this)">Tubo Cerrado</button>
+    </div>
+    <div class="tl" style="margin-top:10px;">
+      <div class="sb"><div class="sv" id="caVs">343</div><div class="sl">v_s (m/s)</div></div>
+      <div class="sb"><div class="sv" id="caLe">1.04</div><div class="sl">L_ef (m)</div></div>
+      <div class="sb"><div class="sv" id="caF1">165</div><div class="sl">f₁ (Hz)</div></div>
+    </div>
+    <div id="caTable" style="font-size:.8rem;margin-top:6px;"></div>
+  </div>
+  <div class="note" style="margin-top:8px;">
+    <strong>Corrección de extremo:</strong> Para tubos abiertos, la longitud efectiva se corrige sumando \(0.61r\) por cada extremo abierto: \(L_{ef} = L + 0.61r\) (un extremo libre) o \(L + 1.22r\) (dos extremos libres).
+  </div>
+  <div class="pgn">7</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<div class="page pR graph" id="s5R">
+  <h2>8. Piano Virtual — Síntesis de Audio</h2>
+  <p style="font-size:.82rem;color:var(--inkm);">Haz clic en las teclas para generar el tono de un tubo sonoro con la longitud correspondiente. Usa el slider para cambiar el tipo de tubo.</p>
+  <canvas id="pianoCanvas"></canvas>
+  <div class="dash" style="padding:11px;margin-top:6px;">
+    <div class="tl">
+      <div class="sb"><div class="sv" id="pNota">—</div><div class="sl">Nota</div></div>
+      <div class="sb"><div class="sv" id="pFreq">—</div><div class="sl">Freq (Hz)</div></div>
+      <div class="sb"><div class="sv" id="pLong">—</div><div class="sl">L (m)</div></div>
+    </div>
+    <div class="hbr">
+      <button class="hb sel" id="ptA" onclick="setPianoType('open',this)">Tubo Abierto</button>
+      <button class="hb ac2" id="ptC" onclick="setPianoType('closed',this)">Tubo Cerrado</button>
+    </div>
+    <div style="margin-top:8px;display:flex;align-items:center;gap:8px;font-size:.79rem;font-weight:600;">
+      <input type="checkbox" id="chkRich" checked> <label for="chkRich">Síntesis con armónicos (timbre rico)</label>
+    </div>
+    <div style="margin-top:6px;font-size:.8rem;color:var(--inkm);">
+      Cada tecla activa la frecuencia calculada para un tubo de la longitud necesaria, usando Web Audio API con síntesis aditiva de armónicos para simular el timbre real de un instrumento de viento.
+    </div>
+  </div>
+  <div class="pgn">8</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<!-- SPREAD 6 -->
+<div class="page pL graph" id="s6L">
+  <h2>9. Espectro de Armónicos en Tiempo Real</h2>
+  <p style="font-size:.82rem;color:var(--inkm);">El espectrograma muestra la intensidad relativa de cada armónico. Modifica el tipo de tubo, longitud y armónico para ver cómo cambia la composición espectral.</p>
+  <canvas id="specCanvas"></canvas>
+  <div class="dash" style="padding:11px;margin-top:8px;">
+    <div class="tl">
+      <div class="sb"><div class="sv" id="spF1">165</div><div class="sl">f₁ (Hz)</div></div>
+      <div class="sb"><div class="sv" id="spNH">7</div><div class="sl">Num armón.</div></div>
+      <div class="sb"><div class="sv" id="spType">Abierto</div><div class="sl">Tipo tubo</div></div>
+    </div>
+    <div class="ct">
+      <label>Longitud L (m) <span id="lSpL">1.00 m</span></label>
+      <input type="range" id="sSpL" min="0.1" max="4" step="0.05" value="1" oninput="updSpec()">
+    </div>
+    <div class="ct">
+      <label>Número de armónicos <span id="lSpN">7</span></label>
+      <input type="range" id="sSpN" min="2" max="15" step="1" value="7" oninput="updSpec()">
+    </div>
+    <div class="hbr">
+      <button class="hb sel" onclick="setSpType('open',this)">Abierto</button>
+      <button class="hb ac2" onclick="setSpType('closed',this)">Cerrado</button>
+    </div>
+  </div>
+  <div class="pgn">9</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<div class="page pR lined" id="s6R">
+  <h2>10. Efecto Doppler en Tubos y Aplicaciones</h2>
+  <p>El <span class="hl"><strong>Efecto Doppler</strong></span> es la variación en la frecuencia percibida de una onda sonora cuando existe movimiento relativo entre la fuente y el observador:</p>
+  <div class="fbox">\[ f' = f_0 \cdot \frac{v_s + v_O}{v_s - v_S} \]</div>
+  <p>donde \(v_O\) es la velocidad del observador (positiva si se acerca) y \(v_S\) es la velocidad de la fuente (positiva si se aleja del observador).</p>
+  <div class="dash" style="margin-top:8px;padding:12px;">
+    <div style="font-weight:700;font-size:.87rem;margin-bottom:8px;color:var(--ac);">Calculadora Doppler Interactiva</div>
+    <div class="ct"><label>Frecuencia fuente f₀ (Hz) <span id="lDf0">440</span></label><input type="range" id="sDf0" min="100" max="2000" step="10" value="440" oninput="updDoppler()"></div>
+    <div class="ct"><label>Velocidad fuente v_S (m/s) <span id="lDvS">0</span></label><input type="range" id="sDvS" min="-80" max="80" step="1" value="0" oninput="updDoppler()"></div>
+    <div class="ct"><label>Velocidad observador v_O (m/s) <span id="lDvO">0</span></label><input type="range" id="sDvO" min="-80" max="80" step="1" value="0" oninput="updDoppler()"></div>
+    <div class="tl" style="margin-top:8px;">
+      <div class="sb"><div class="sv" id="dFp">440</div><div class="sl">f' percibida</div></div>
+      <div class="sb"><div class="sv" id="dDelta">0</div><div class="sl">Δf (Hz)</div></div>
+      <div class="sb"><div class="sv" id="dPct">0%</div><div class="sl">Cambio %</div></div>
+    </div>
+  </div>
+  <h3>Aplicaciones Industriales del Doppler</h3>
+  <ul>
+    <li><strong>Sonar y ultrasonido médico:</strong> Medición de flujos sanguíneos (Doppler tisular).</li>
+    <li><strong>Radar de velocidad:</strong> Control de tráfico y meteorología.</li>
+    <li><strong>NDT industrial:</strong> Detección de grietas en materiales con ultrasonido pulsado-Doppler.</li>
+    <li><strong>Anemómetros ultrasónicos:</strong> Medición de velocidad del viento sin partes móviles.</li>
+  </ul>
+  <div class="pgn">10</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<!-- SPREAD 7 -->
+<div class="page pL lined" id="s7L">
+  <h2>11. Corrección de Extremo y Efecto de Temperatura</h2>
+  <h3>11.1 Corrección de Extremo (End Correction)</h3>
+  <p>En la práctica, el extremo abierto de un tubo actúa como si el tubo fuera algo más largo que su longitud física. La corrección de Rayleigh establece:</p>
+  <div class="fbox">\[ \Delta L \approx 0.61 \cdot r \quad\text{(por extremo abierto)} \]</div>
+  <p>donde \(r\) es el radio interno del tubo. Para un tubo abierto en ambos extremos, la longitud efectiva total es:</p>
+  <div class="fbox">\[ L_{ef} = L + 1.22r \]</div>
+  <p>Para un tubo cerrado-abierto: \(L_{ef} = L + 0.61r\)</p>
+  <h3>11.2 Efecto de la Temperatura</h3>
+  <p>La velocidad del sonido varía con la temperatura según:</p>
+  <div class="fbox">\[ v_s(T) = 331.4\sqrt{1 + \frac{T}{273.15}} \approx 331.4 + 0.606\,T \;\text{m/s} \]</div>
+  <table>
+    <thead><tr><th>T (°C)</th><th>v_s (m/s)</th><th>Δf₁ para L=1m tubo abierto</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>331.4</td><td>165.7 Hz</td></tr>
+      <tr><td>20</td><td>343.4</td><td>171.7 Hz</td></tr>
+      <tr><td>40</td><td>355.1</td><td>177.6 Hz</td></tr>
+      <tr><td>60</td><td>366.6</td><td>183.3 Hz</td></tr>
+    </tbody>
+  </table>
+  <div class="warn">
+    <strong>⚠️ Afinación de instrumentos:</strong> Un órgano de tubos se desafina ~6 cents por cada 10°C de cambio de temperatura. Los músicos de orquesta deben afinar sus instrumentos de viento después de calentarlos.
+  </div>
+  <h3>11.3 Efecto de la Humedad</h3>
+  <p>El aire húmedo es <em>menos denso</em> que el aire seco (el vapor H₂O pesa menos que N₂ y O₂). Por lo tanto, la velocidad del sonido <strong>aumenta</strong> levemente con la humedad relativa. El efecto es pequeño: ~1–2 m/s al 100% HR.</p>
+  <div class="pgn">11</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<div class="page pR lined" id="s7R">
+  <h2>12. Aplicaciones en Ingeniería Industrial</h2>
+  <h3>Diseño de Silenciadores Acústicos</h3>
+  <p>Los silenciadores de escape utilizan tubos de longitud precisa que crean interferencia destructiva con las frecuencias fundamentales del ruido del motor. Se diseñan como <span class="hl">resonadores de Helmholtz</span> o como <em>filtros de paso de banda</em> basados en las frecuencias de resonancia de tubos cerrados.</p>
+  <h3>Instrumentos de Medición Ultrasónica</h3>
+  <p>Los <strong>tubómetros</strong> y <strong>medidores de flujo por ultrasonido</strong> usan la resonancia de tubos para medir el nivel de líquidos en tanques industriales. La frecuencia de resonancia varía con la longitud de la columna de gas sobre el líquido:</p>
+  <div class="fbox">\[ f_n = n\frac{v_s}{2(H-h)} \]</div>
+  <p>donde \(H\) es la altura total del recipiente y \(h\) el nivel del líquido.</p>
+  <h3>Acondicionamiento Acústico de Salas</h3>
+  <p>En estudios de grabación y salas de concierto, los <strong>tubos de Kundt</strong> y <strong>resonadores de panel perforado</strong> absorben frecuencias específicas basándose en la resonancia de columnas de aire. Su longitud se calcula para que su frecuencia de resonancia coincida con la frecuencia indeseada a eliminar.</p>
+  <h3>Hornos Industriales y Combustión</h3>
+  <p>La oscilación de la llama en quemadores industriales puede acoplarse con los modos de resonancia del tubo de combustión, generando <em>termoacústica</em>. Este fenómeno debe evitarse (causa vibraciones destructivas) o aprovecharse (motores termoacústicos).</p>
+  <h3>Biosensores y MEMS Acústicos</h3>
+  <p>Los microtubos resonantes en dispositivos MEMS (Micro-Electro-Mechanical Systems) detectan cambios de masa de nanogramos mediante variaciones en su frecuencia de resonancia, usados en sensores de gas industriales.</p>
+  <div class="pgn">12</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<!-- SPREAD 8 -->
+<div class="page pL lined" id="s8L">
+  <h2>13. Autoevaluación</h2>
+  <div class="qb">
+    <p>1. Un tubo abierto de L=0.5 m a 20°C. Su frecuencia fundamental es aproximadamente:</p>
+    <label><input type="radio" name="q1" value="a"> a) 686 Hz</label>
+    <label><input type="radio" name="q1" value="b"> b) 343 Hz</label>
+    <label><input type="radio" name="q1" value="c"> c) 171 Hz</label>
+    <label><input type="radio" name="q1" value="d"> d) 429 Hz</label>
+    <div class="qr" id="r1"></div>
+  </div>
+  <div class="qb">
+    <p>2. Un tubo cerrado de L=1 m produce frecuencias de resonancia de:</p>
+    <label><input type="radio" name="q2" value="a"> a) 86, 172, 258 Hz (todos los enteros)</label>
+    <label><input type="radio" name="q2" value="b"> b) 86, 258, 430 Hz (solo impares)</label>
+    <label><input type="radio" name="q2" value="c"> c) 172, 344, 516 Hz (pares)</label>
+    <label><input type="radio" name="q2" value="d"> d) 86, 171, 343 Hz</label>
+    <div class="qr" id="r2"></div>
+  </div>
+  <div class="qb">
+    <p>3. Si la temperatura del aire en un tubo sube de 0°C a 40°C, su frecuencia fundamental:</p>
+    <label><input type="radio" name="q3" value="a"> a) Disminuye, porque el aire se dilata</label>
+    <label><input type="radio" name="q3" value="b"> b) Permanece igual, porque L no cambia</label>
+    <label><input type="radio" name="q3" value="c"> c) Aumenta, porque v_s crece con T</label>
+    <label><input type="radio" name="q3" value="d"> d) Aumenta, porque λ crece con T</label>
+    <div class="qr" id="r3"></div>
+  </div>
+  <div class="qb">
+    <p>4. La corrección de extremo en un tubo abierto se debe a que:</p>
+    <label><input type="radio" name="q4" value="a"> a) El extremo abierto actúa como un nodo perfecto</label>
+    <label><input type="radio" name="q4" value="b"> b) El antinodo real se forma ligeramente fuera del extremo físico</label>
+    <label><input type="radio" name="q4" value="c"> c) El radio del tubo no influye en la frecuencia</label>
+    <label><input type="radio" name="q4" value="d"> d) La onda se refleja antes de llegar al extremo</label>
+    <div class="qr" id="r4"></div>
+  </div>
+  <div class="qb">
+    <p>5. ¿Por qué los tubos de órgano cerrados suenan más grave que los abiertos de igual longitud?</p>
+    <label><input type="radio" name="q5" value="a"> a) Porque producen menos armónicos</label>
+    <label><input type="radio" name="q5" value="b"> b) Porque su fundamental es f₁=v/4L, la mitad del tubo abierto equivalente</label>
+    <label><input type="radio" name="q5" value="c"> c) Porque el extremo cerrado absorbe energía</label>
+    <label><input type="radio" name="q5" value="d"> d) Porque la velocidad del sonido es menor dentro</label>
+    <div class="qr" id="r5"></div>
+  </div>
+  <button class="qbtn" onclick="chkQ()">&#10003; Verificar Respuestas</button>
+  <div class="pgn">13</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+<div class="page pR lined" id="s8R">
+  <h2>14. Glosario y Referencias</h2>
+  <h3>Glosario</h3>
+  <table style="font-size:.79rem;">
+    <tr><td><strong>Armónico</strong></td><td>Modo de vibración cuya frecuencia es múltiplo entero de la fundamental</td></tr>
+    <tr><td><strong>Nodo</strong></td><td>Punto de desplazamiento permanentemente nulo en una onda estacionaria</td></tr>
+    <tr><td><strong>Antinodo</strong></td><td>Punto de desplazamiento máximo en una onda estacionaria</td></tr>
+    <tr><td><strong>Fundamental</strong></td><td>Frecuencia más baja de resonancia de un tubo (1° armónico)</td></tr>
+    <tr><td><strong>Resonancia</strong></td><td>Amplificación de la vibración cuando f_fuente = f_natural del sistema</td></tr>
+    <tr><td><strong>Corrección de extremo</strong></td><td>Ajuste 0.61r a la longitud efectiva del tubo por cada extremo abierto</td></tr>
+    <tr><td><strong>Helmholtz</strong></td><td>Resonador cavitario cuya frecuencia depende del volumen y el cuello</td></tr>
+    <tr><td><strong>Timbre</strong></td><td>Calidad sonora determinada por la distribución relativa de armónicos</td></tr>
+  </table>
+  <hr class="d">
+  <h3>Referencias Bibliográficas</h3>
+  <ol style="font-size:.79rem;line-height:1.85;">
+    <li>Serway, R. A. y Jewett, J. W. (2018). <em>Física para Ciencias e Ingeniería</em> (10a ed.). Cengage Learning. Cap. 14 y 18.</li>
+    <li>Halliday, D., Resnick, R. y Walker, J. (2021). <em>Fundamentals of Physics</em> (11a ed.). Wiley. Cap. 16–17.</li>
+    <li>Kinsler, L. E. et al. (1999). <em>Fundamentals of Acoustics</em> (4a ed.). Wiley. Cap. 7–9.</li>
+    <li>Fletcher, N. H. y Rossing, T. D. (1998). <em>The Physics of Musical Instruments</em> (2a ed.). Springer.</li>
+    <li>Fahy, F. y Gardonio, P. (2007). <em>Sound and Structural Vibration</em> (2a ed.). Academic Press.</li>
+    <li>Pierce, A. D. (2019). <em>Acoustics: An Introduction</em>. Springer. Cap. 4–5.</li>
+  </ol>
+  <div style="margin-top:14px;padding:10px;border:1px solid rgba(184,146,42,.42);border-radius:4px;font-size:.69rem;text-align:center;color:var(--inkm);">
+    © 2026 Oscar Alejandro Ramírez Espinosa y Jeny Maritza Mora Cardona.<br>
+    Todos los derechos reservados. Prohibida la reproducción sin autorización expresa.
+  </div>
+  <div class="pgn">14</div>
+  <div class="pgf">© 2026 Ramírez Espinosa · Mora Cardona</div>
+</div>
+
+</div><!-- .pa -->
+<button class="nb-btn" id="nprev" onclick="flip(-1)" disabled>&#9668; Anterior</button>
+<button class="nb-btn" id="nidx" onclick="gIdx()">&#128203; Índice</button>
+<button class="nb-btn" id="nnext" onclick="flip(1)">Siguiente &#9658;</button>
+</div><!-- .nb -->
+</div><!-- .nw -->
+</div><!-- #main -->
+
+<div id="so"><div class="sb2">
+  <h3 style="margin-bottom:8px;font-family:var(--fd);">Buscar en el Cuaderno</h3>
+  <input type="text" id="sinp" placeholder="Escribe un término..." oninput="doSrch(this.value)" onkeydown="if(event.key==='Escape')tSrch()">
+  <div id="sr"></div>
+  <button onclick="tSrch()" style="margin-top:8px;background:#eee;border:none;padding:5px 13px;border-radius:4px;cursor:pointer;font-size:.82rem;">Cerrar</button>
+</div></div>
+
+<div id="np">
+  <h4>Notas Personales</h4>
+  <p style="font-size:.72rem;color:#888;margin-bottom:6px;">Guardadas automáticamente.</p>
+  <textarea id="ntx" placeholder="Escribe tus notas aquí..." oninput="saveN()"></textarea>
+  <button onclick="tNotes()" style="margin-top:6px;background:#eee;border:none;padding:5px;border-radius:4px;cursor:pointer;font-size:.79rem;width:100%;">Cerrar</button>
+</div>
+
+<div id="tw">
+  <span id="tdisp">00:00</span>
+  <button onclick="rstT()" style="background:none;border:1px solid var(--gold);color:var(--gold);padding:2px 7px;border-radius:3px;cursor:pointer;font-size:.7rem;">Reset</button>
+</div>
+
+<div id="chat">
+  <div class="cp" id="cpanel">
+    <div class="ch2"><span>Tutor IA — Tubos Sonoros</span><span style="cursor:pointer" onclick="tChat()">&#10006;</span></div>
+    <div class="cb" id="cbody">
+      <div class="msg mai">¡Hola! Soy tu tutor de Tubos Sonoros. Pregúntame sobre resonancia, armónicos, tubo abierto vs cerrado, el efecto de la temperatura, o las aplicaciones industriales.</div>
+    </div>
+    <div class="ci">
+      <input type="text" id="cinp" placeholder="Escribe tu pregunta..." onkeypress="if(event.key==='Enter')sndChat()">
+      <button onclick="sndChat()">&#10148;</button>
+    </div>
+  </div>
+  <div class="cfab" onclick="tChat()">&#127932;</div>
+</div>
+
+<script>
+/* ======================== GLOBAL STATE ======================== */
+const NS=9;let cur=0,flipping=false,dmOn=false;
+let tSec=0,tRun=false,tIv=null;
+let aCtx=null,simOn=false,animT=0,lastTS=0;
+let nA=1,nC=1,caType='open',spType='open',pType='open';
+let specCh=null,activeToneOsc=null,activeToneGain=null;
+
+const SP=[
+  ['s0L','s0R'],['s1L','s1R'],['s2L','s2R'],['s3L','s3R'],
+  ['s4L','s4R'],['s5L','s5R'],['s6L','s6R'],['s7L','s7R'],['s8L','s8R']
+];
+
+/* ======================== NAVIGATION ======================== */
+function openBook(){document.getElementById('splash').classList.add('gone');setTimeout(initAll,300);}
+function flip(dir){
+  if(flipping)return;const nx=cur+dir;
+  if(nx<0||nx>=NS)return;flipping=true;
+  const[cL,cR]=SP[cur].map(id=>document.getElementById(id));
+  const[nL,nR]=SP[nx].map(id=>document.getElementById(id));
+  if(dir>0){cR.classList.add('aNO');nL.classList.add('aNI');}
+  else{cL.classList.add('aPO');nR.classList.add('aPI');}
+  setTimeout(()=>{
+    ['aNO','aNI','aPO','aPI','on'].forEach(c=>{cL.classList.remove(c);cR.classList.remove(c);});
+    nL.classList.remove('aNO','aNI','aPO','aPI');nR.classList.remove('aNO','aNI','aPO','aPI');
+    nL.classList.add('on');nR.classList.add('on');cur=nx;flipping=false;updNav();
+  },830);
+}
+function gSpread(n){if(n===cur||flipping)return;const d=n>cur?1:-1;(function s(){if(cur===n)return;flip(d);setTimeout(s,860);})();}
+function gIdx(){gSpread(1);}
+function updNav(){
+  ['nprev','tp'].forEach(id=>{const e=document.getElementById(id);if(e)e.disabled=cur===0;});
+  ['nnext','tn'].forEach(id=>{const e=document.getElementById(id);if(e)e.disabled=cur===NS-1;});
+  const L=['Portada','Índice','Págs 1–2','Págs 3–4','Págs 5–6','Págs 7–8','Págs 9–10','Págs 11–12','Págs 13–14'];
+  const pi=document.getElementById('pgi');if(pi)pi.textContent=L[cur]||'Pág '+(cur*2-1)+'-'+(cur*2);
+  const pb=document.getElementById('pb');if(pb)pb.style.width=((cur/(NS-1))*100)+'%';
+}
+
+/* ======================== UTILITY ======================== */
+function vs(T){return 331.4+0.606*T;}
+function tDM(){dmOn=!dmOn;document.body.classList.toggle('dm',dmOn);const b=document.getElementById('tdm');if(b){b.textContent=dmOn?'☀ Claro':'🌙 Oscuro';b.classList.toggle('on',dmOn);}}
+function doShot(){if(typeof html2canvas==='undefined')return;html2canvas(document.getElementById('nbc'),{scale:1.4}).then(c=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='tubos-sonoros.png';a.click();});}
+function dlHTML(){const src=document.documentElement.outerHTML;const blob=new Blob([src],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cuaderno_tubos_sonoros.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);document.body.removeChild(a);},200);}
+function buildSpine(){const s=document.getElementById('spn');if(!s)return;for(let i=0;i<14;i++){const r=document.createElement('div');r.className='ring';s.insertBefore(r,s.querySelector('.slbl'));}}
+function tSrch(){const e=document.getElementById('so');e.classList.toggle('open');if(e.classList.contains('open')){const si=document.getElementById('sinp');if(si)si.focus();}}
+function tNotes(){document.getElementById('np').classList.toggle('open');}
+function saveN(){try{localStorage.setItem('tubos-notes',document.getElementById('ntx').value);}catch(e){}}
+function loadN(){try{const n=localStorage.getItem('tubos-notes');if(n)document.getElementById('ntx').value=n;}catch(e){}}
+function tTimer(){const w=document.getElementById('tw');w.classList.toggle('open');if(w.classList.contains('open')&&!tRun)startT();}
+function startT(){tRun=true;tIv=setInterval(()=>{tSec++;const d=document.getElementById('tdisp');if(d)d.textContent=String(Math.floor(tSec/60)).padStart(2,'0')+':'+String(tSec%60).padStart(2,'0');},1000);}
+function rstT(){clearInterval(tIv);tSec=0;tRun=false;const d=document.getElementById('tdisp');if(d)d.textContent='00:00';startT();}
+
+/* ======================== AUDIO ENGINE ======================== */
+function getACtx(){if(!aCtx)aCtx=new(window.AudioContext||window.webkitAudioContext)();if(aCtx.state==='suspended')aCtx.resume();return aCtx;}
+function stopActiveTone(){if(activeToneOsc){try{activeToneGain.gain.linearRampToValueAtTime(0,aCtx.currentTime+0.3);setTimeout(()=>{try{activeToneOsc.stop();}catch(e){}},350);}catch(e){}activeToneOsc=null;}}
+function playFreq(freq,dur=1.8,richHarmonics=true){
+  const ac=getACtx();stopActiveTone();
+  const masterGain=ac.createGain();masterGain.connect(ac.destination);
+  masterGain.gain.setValueAtTime(0,ac.currentTime);
+  masterGain.gain.linearRampToValueAtTime(0.35,ac.currentTime+0.04);
+  masterGain.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+dur);
+  const harmonics=richHarmonics?[1,2,3,4,5,6]:[1];
+  const amps=richHarmonics?[1,0.5,0.25,0.12,0.06,0.03]:[1];
+  harmonics.forEach((n,i)=>{
+    const o=ac.createOscillator();o.type='sine';
+    const g=ac.createGain();g.gain.setValueAtTime(amps[i],ac.currentTime);
+    o.frequency.setValueAtTime(freq*n,ac.currentTime);
+    o.connect(g);g.connect(masterGain);o.start(ac.currentTime);o.stop(ac.currentTime+dur);
+  });
+  activeToneOsc=masterGain;activeToneGain=masterGain;
+}
+
+/* ======================== TUBE DRAWING ENGINE ======================== */
+function drawTube(cvId,type,n,L,T,showPressure,animT){
+  const cv=document.getElementById(cvId);if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const W=cv.offsetWidth||600,H=cv.offsetHeight||240;
+  cv.width=W;cv.height=H;
+  const V=vs(T);
+  const isClosed=(type==='closed');
+  const harmNum=(isClosed?2*n-1:n);
+  const freq=(isClosed?harmNum*V/(4*L):harmNum*V/(2*L));
+  const mid=H/2,tubeH=H*0.32,tubeY=mid-tubeH/2;
+  const x0=isClosed?80:50,x1=W-50;
+  const tubW=x1-x0;
+
+  /* background */
+  ctx.fillStyle=dmOn?'#0c180c':'#f8fdf8';ctx.fillRect(0,0,W,H);
+
+  /* tube walls */
+  ctx.strokeStyle=dmOn?'rgba(26,107,58,.7)':'rgba(26,107,58,.65)';ctx.lineWidth=3;ctx.fillStyle=dmOn?'rgba(26,107,58,.08)':'rgba(26,107,58,.06)';
+  ctx.beginPath();ctx.rect(x0,tubeY,tubW,tubeH);ctx.fill();ctx.stroke();
+
+  /* closed end wall */
+  if(isClosed){ctx.fillStyle=dmOn?'rgba(184,146,42,.4)':'rgba(184,146,42,.35)';ctx.fillRect(x0-16,tubeY,16,tubeH);}
+
+  /* draw standing wave */
+  const k=harmNum*Math.PI/tubW;
+  const amp=tubeH*0.38;
+  const showP=(showPressure&&document.getElementById(cvId==='tubeCanvas'?'chkAP':'chkCP'))||false;
+  const chkEl=document.getElementById(cvId==='tubeCanvas'?'chkAP':'chkCP');
+  const doP=chkEl&&chkEl.checked;
+
+  /* displacement wave */
+  ctx.beginPath();ctx.strokeStyle=dmOn?'rgba(100,200,120,.9)':'rgba(26,107,58,.9)';ctx.lineWidth=2.8;
+  for(let i=0;i<=tubW;i++){
+    const x=i/tubW;
+    const envX=isClosed?Math.sin(k*(x*tubW)):Math.cos(k*(x*tubW-tubW/2+tubW/2));
+    const u=amp*Math.sin(harmNum*Math.PI*(isClosed?x:(x-0.5)+0.5))*Math.cos(2*Math.PI*freq*animT*0.001);
+    const py=mid-u;
+    i===0?ctx.moveTo(x0+i,py):ctx.lineTo(x0+i,py);
+  }
+  ctx.stroke();
+
+  /* pressure wave */
+  if(doP){
+    ctx.beginPath();ctx.strokeStyle='rgba(200,80,30,.75)';ctx.lineWidth=2;ctx.setLineDash([5,3]);
+    for(let i=0;i<=tubW;i++){
+      const x=i/tubW;
+      const p=amp*0.7*Math.cos(harmNum*Math.PI*(isClosed?x:x))*Math.cos(2*Math.PI*freq*animT*0.001+Math.PI/2);
+      const py=mid-p;
+      i===0?ctx.moveTo(x0+i,py):ctx.lineTo(x0+i,py);
+    }
+    ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(200,80,30,.65)';ctx.font='9px DM Sans,sans-serif';
+    ctx.fillText('--- Presión',x1-80,tubeY-5);
+  }
+
+  /* node / antinode markers */
+  ctx.font='10px DM Sans,sans-serif';
+  const nNodes=harmNum+1;
+  for(let i=0;i<nNodes;i++){
+    let xPos;
+    if(isClosed){
+      xPos=x0+(i/(harmNum))*tubW*(i%2===0?0:1);
+      xPos=x0+(i*tubW/harmNum);
+    }else{
+      xPos=x0+(i*tubW/harmNum);
+    }
+    const isNode=isClosed?(i%2===0):(i%2===1||i===0||i===harmNum);
+    const isAntiNode=!isNode;
+    if(i>=0&&i<=harmNum){
+      const nodeX=isClosed?(x0+i*tubW/harmNum):(x0+i*tubW/harmNum);
+      const nodeIsDisplacNode=isClosed?(i%2===0):(i%2!==0||i===0||i===harmNum);
+      ctx.beginPath();
+      if((isClosed&&i%2===0)||(!isClosed&&(i===0||i===harmNum||i%2===0))){
+        ctx.arc(nodeX,mid,5,0,2*Math.PI);ctx.fillStyle='rgba(160,48,32,.8)';ctx.fill();
+        ctx.fillStyle=dmOn?'rgba(255,180,160,.8)':'rgba(160,48,32,.8)';
+        ctx.fillText('N',nodeX-3,tubeY-6);
+      }else{
+        ctx.arc(nodeX,mid,7,0,2*Math.PI);ctx.fillStyle='rgba(26,107,58,.75)';ctx.fill();
+        ctx.fillStyle=dmOn?'rgba(120,220,140,.8)':'rgba(26,107,58,.8)';
+        ctx.fillText('AN',nodeX-7,tubeY-6);
+      }
+    }
+  }
+
+  /* center line */
+  ctx.strokeStyle='rgba(150,170,150,.3)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(x0,mid);ctx.lineTo(x1,mid);ctx.stroke();ctx.setLineDash([]);
+
+  /* labels */
+  ctx.fillStyle=dmOn?'rgba(120,200,140,.75)':'rgba(26,107,58,.75)';ctx.font='bold 10px DM Sans,sans-serif';
+  ctx.fillText('n='+(isClosed?harmNum:n)+(isClosed?' (armónico '+(2*n-1)+'°)':'')+'  f='+freq.toFixed(1)+' Hz  λ='+(isClosed?(4*L/harmNum).toFixed(2):(2*L/harmNum).toFixed(2))+' m',x0+4,H-8);
+  if(isClosed)ctx.fillText('Cerrado',x0-28,mid+4);
+  ctx.fillText(isClosed?'Abierto →':'← Abierto →',x1-60,mid+4);
+}
+
+/* ======================== TUBE A CONTROLS ======================== */
+function updTubeA(){
+  const L=parseFloat(document.getElementById('sAL').value);
+  const T=parseFloat(document.getElementById('sAT').value);
+  const V=vs(T);const f=nA*V/(2*L);const lam=2*L/nA;
+  document.getElementById('lAL').textContent=L.toFixed(2)+' m';
+  document.getElementById('lAT').textContent=T.toFixed(0)+' °C';
+  document.getElementById('vAn').textContent=nA;
+  document.getElementById('vAf').textContent=f.toFixed(1);
+  document.getElementById('vAl').textContent=L.toFixed(2);
+  document.getElementById('vAlam').textContent=lam.toFixed(2);
+}
+function setAHarm(n){
+  nA=n;document.querySelectorAll('[id^="hbA"]').forEach(b=>b.classList.remove('sel'));
+  const el=document.getElementById('hbA'+n);if(el)el.classList.add('sel');updTubeA();
+}
+
+/* ======================== TUBE C CONTROLS ======================== */
+function updTubeC(){
+  const L=parseFloat(document.getElementById('sCL').value);
+  const T=parseFloat(document.getElementById('sCT').value);
+  const V=vs(T);const hN=2*nC-1;const f=hN*V/(4*L);const lam=4*L/hN;
+  document.getElementById('lCL').textContent=L.toFixed(2)+' m';
+  document.getElementById('lCT').textContent=T.toFixed(0)+' °C';
+  document.getElementById('vCn').textContent=hN;
+  document.getElementById('vCf').textContent=f.toFixed(1);
+  document.getElementById('vCl').textContent=L.toFixed(2);
+  document.getElementById('vClam').textContent=lam.toFixed(2);
+}
+function setCHarm(n){
+  nC=n;document.querySelectorAll('[id^="hbC"]').forEach(b=>b.classList.remove('sel'));
+  const el=document.getElementById('hbC'+n);if(el)el.classList.add('sel');updTubeC();
+}
+
+/* ======================== PLAY TUBE TONE ======================== */
+function playTube(type){
+  let freq,btn;
+  if(type==='open'){
+    const L=parseFloat(document.getElementById('sAL').value);
+    const T=parseFloat(document.getElementById('sAT').value);
+    freq=nA*vs(T)/(2*L);btn=document.getElementById('btnTA');
+  }else{
+    const L=parseFloat(document.getElementById('sCL').value);
+    const T=parseFloat(document.getElementById('sCT').value);
+    const hN=2*nC-1;freq=hN*vs(T)/(4*L);btn=document.getElementById('btnTC');
+  }
+  if(btn){btn.classList.add('playing');btn.textContent='■ Sonando...';setTimeout(()=>{btn.classList.remove('playing');btn.textContent='▶ Escuchar Tono';},2200);}
+  playFreq(freq,2.0,true);
+}
+
+/* ======================== CALCULATOR ======================== */
+function setCaType(t,el){
+  caType=t;document.querySelectorAll('[id^="caType"]').forEach(b=>b.classList.remove('sel'));
+  if(el)el.classList.add('sel');updCalc();
+}
+function updCalc(){
+  const L=parseFloat(document.getElementById('sCaL').value);
+  const T=parseFloat(document.getElementById('sCaT').value);
+  const r=parseFloat(document.getElementById('sCaR').value)/100;
+  document.getElementById('lCaL').textContent=L.toFixed(2)+' m';
+  document.getElementById('lCaT').textContent=T.toFixed(0)+' °C';
+  document.getElementById('lCaR').textContent=(r*100).toFixed(1)+' cm';
+  const V=vs(T);
+  const Lef=caType==='open'?L+1.22*r:L+0.61*r;
+  const f1=caType==='open'?V/(2*Lef):V/(4*Lef);
+  document.getElementById('caVs').textContent=V.toFixed(1);
+  document.getElementById('caLe').textContent=Lef.toFixed(3);
+  document.getElementById('caF1').textContent=f1.toFixed(1);
+  let rows='<table><thead><tr><th>n</th><th>Armónico</th><th>Frecuencia (Hz)</th><th>λ (m)</th></tr></thead><tbody>';
+  const maxN=8;
+  for(let n=1;n<=maxN;n++){
+    const hN=caType==='open'?n:2*n-1;
+    const fn=hN*f1;const lam=V/fn;
+    if(caType==='closed'&&n>6)break;
+    rows+=`<tr><td>${n}</td><td>${hN}°</td><td>${fn.toFixed(2)}</td><td>${lam.toFixed(3)}</td></tr>`;
+  }
+  rows+='</tbody></table>';
+  document.getElementById('caTable').innerHTML=rows;
+}
+
+/* ======================== PIANO VIRTUAL ======================== */
+const NOTES=[
+  {name:'Do₄',freq:261.63},{name:'Re₄',freq:293.66},{name:'Mi₄',freq:329.63},
+  {name:'Fa₄',freq:349.23},{name:'Sol₄',freq:392.00},{name:'La₄',freq:440.00},
+  {name:'Si₄',freq:493.88},{name:'Do₅',freq:523.25},{name:'Re₅',freq:587.33},
+  {name:'Mi₅',freq:659.25},{name:'Sol₅',freq:783.99},{name:'La₅',freq:880.00},
+  {name:'Do₆',freq:1046.5}
+];
+function setPianoType(t,el){pType=t;document.querySelectorAll('[id^="pt"]').forEach(b=>b.classList.remove('sel'));if(el)el.classList.add('sel');drawPiano();}
+function calcTubeLength(freq){const V=vs(20);return pType==='open'?V/(2*freq):V/(4*freq);}
+function drawPiano(){
+  const cv=document.getElementById('pianoCanvas');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=cv.offsetWidth||600,H=cv.offsetHeight||200;
+  cv.width=W;cv.height=H;
+  ctx.fillStyle='#f5f5f0';ctx.fillRect(0,0,W,H);
+  const kW=Math.floor(W/NOTES.length);
+  const colors=['#d4f0d4','#e8f4e8','#c8e8c8','#dceadc','#cce4cc','#d8f0d8','#c0e0c0','#d4ecd4','#c4e4c4','#d0ecd0','#bce0bc','#c8e8c8','#b8d8b8'];
+  NOTES.forEach((n,i)=>{
+    const x=i*kW;const L=calcTubeLength(n.freq);
+    ctx.fillStyle=colors[i%colors.length];ctx.fillRect(x+2,4,kW-4,H*0.7);
+    ctx.strokeStyle='rgba(26,107,58,.4)';ctx.lineWidth=1;ctx.strokeRect(x+2,4,kW-4,H*0.7);
+    ctx.fillStyle='#1a2a1e';ctx.font='bold 9px DM Sans,sans-serif';ctx.textAlign='center';
+    ctx.fillText(n.name,x+kW/2,H*0.4);
+    ctx.fillStyle='#3a5040';ctx.font='8px DM Sans,sans-serif';
+    ctx.fillText(n.freq.toFixed(0)+'Hz',x+kW/2,H*0.56);
+    ctx.fillText(L.toFixed(2)+'m',x+kW/2,H*0.7);
+    /* tube bar */
+    const barH=(L/2)*H*0.22;const barY=H*0.75;
+    ctx.fillStyle=pType==='open'?'rgba(26,107,58,.7)':'rgba(184,146,42,.7)';
+    ctx.fillRect(x+kW*0.2,barY+H*0.22-barH,kW*0.6,barH);
+    if(pType==='closed'){ctx.fillStyle='rgba(184,146,42,.5)';ctx.fillRect(x+kW*0.2,barY+H*0.22-barH,kW*0.6,3);}
+  });
+  ctx.textAlign='left';
+}
+function pianoClick(e){
+  const cv=document.getElementById('pianoCanvas');if(!cv)return;
+  const rect=cv.getBoundingClientRect();const x=(e.clientX-rect.left)*(cv.width/rect.width);
+  const kW=Math.floor(cv.width/NOTES.length);const idx=Math.floor(x/kW);
+  if(idx<0||idx>=NOTES.length)return;
+  const n=NOTES[idx];const L=calcTubeLength(n.freq);
+  const rich=document.getElementById('chkRich')&&document.getElementById('chkRich').checked;
+  document.getElementById('pNota').textContent=n.name;
+  document.getElementById('pFreq').textContent=n.freq.toFixed(1);
+  document.getElementById('pLong').textContent=L.toFixed(3);
+  playFreq(n.freq,1.6,rich);
+}
+
+/* ======================== SPECTRUM ======================== */
+function setSpType(t,el){spType=t;document.querySelectorAll('#s6L .hb').forEach(b=>b.classList.remove('sel'));if(el)el.classList.add('sel');updSpec();}
+function updSpec(){
+  const L=parseFloat(document.getElementById('sSpL').value);
+  const nH=parseInt(document.getElementById('sSpN').value);
+  document.getElementById('lSpL').textContent=L.toFixed(2)+' m';
+  document.getElementById('lSpN').textContent=nH;
+  const V=vs(20);const f1=spType==='open'?V/(2*L):V/(4*L);
+  document.getElementById('spF1').textContent=f1.toFixed(1);
+  document.getElementById('spNH').textContent=nH;
+  document.getElementById('spType').textContent=spType==='open'?'Abierto':'Cerrado';
+  drawSpec(f1,nH,spType);
+}
+function drawSpec(f1,nH,type){
+  const cv=document.getElementById('specCanvas');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=cv.offsetWidth||600,H=cv.offsetHeight||220;
+  cv.width=W;cv.height=H;
+  ctx.fillStyle='#0a1a0a';ctx.fillRect(0,0,W,H);
+  /* grid */
+  ctx.strokeStyle='rgba(26,107,58,.15)';ctx.lineWidth=1;
+  for(let y=0;y<H;y+=H/5){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  const maxH=type==='open'?nH:nH;const totalBars=maxH;
+  const bW=Math.min((W-60)/totalBars-6,50);
+  let drawn=0;
+  for(let n=1;n<=nH*2;n++){
+    if(type==='closed'&&n%2===0)continue;
+    if(drawn>=nH)break;
+    const fn=(type==='open'?n:n)*f1;
+    const amp=1/n;const bH=(H-40)*amp;const x=30+drawn*((W-60)/maxH);
+    const y=H-20-bH;
+    const g=ctx.createLinearGradient(0,y,0,H-20);
+    g.addColorStop(0,'rgba(26,107,58,.9)');g.addColorStop(1,'rgba(26,107,58,.3)');
+    ctx.fillStyle=g;ctx.fillRect(x,y,bW,bH);
+    ctx.strokeStyle='rgba(26,107,58,.6)';ctx.lineWidth=1;ctx.strokeRect(x,y,bW,bH);
+    ctx.fillStyle='rgba(200,230,200,.8)';ctx.font='9px DM Sans,sans-serif';ctx.textAlign='center';
+    ctx.fillText(fn.toFixed(0)+'Hz',x+bW/2,y-4);
+    ctx.fillStyle='rgba(180,200,180,.6)';ctx.fillText('n='+(type==='open'?n:n),x+bW/2,H-6);
+    drawn++;
+  }
+  ctx.textAlign='left';ctx.fillStyle='rgba(26,200,80,.5)';ctx.font='bold 10px DM Sans,sans-serif';
+  ctx.fillText('Espectro de armónicos — Tubo '+(type==='open'?'Abierto':'Cerrado'),10,14);
+}
+
+/* ======================== DOPPLER ======================== */
+function updDoppler(){
+  const f0=parseFloat(document.getElementById('sDf0').value);
+  const vS=parseFloat(document.getElementById('sDvS').value);
+  const vO=parseFloat(document.getElementById('sDvO').value);
+  document.getElementById('lDf0').textContent=f0;
+  document.getElementById('lDvS').textContent=vS;
+  document.getElementById('lDvO').textContent=vO;
+  const V=vs(20);const fp=f0*(V+vO)/(V-vS);
+  const delta=fp-f0;const pct=((fp-f0)/f0*100);
+  document.getElementById('dFp').textContent=fp.toFixed(1);
+  document.getElementById('dDelta').textContent=delta.toFixed(1);
+  document.getElementById('dPct').textContent=pct.toFixed(1)+'%';
+}
+
+/* ======================== SEARCH ======================== */
+const SIDX=[
+  {t:'Naturaleza del sonido ondas longitudinales',pg:1,sp:2},
+  {t:'Velocidad del sonido formula temperatura',pg:1,sp:2},
+  {t:'Condiciones de contorno extremo abierto cerrado',pg:1,sp:2},
+  {t:'Ondas estacionarias nodos antinodos',pg:2,sp:2},
+  {t:'Resonancia amplificacion frecuencias naturales',pg:2,sp:2},
+  {t:'Tubo abierto ambos extremos series armónicos',pg:3,sp:3},
+  {t:'Frecuencia fundamental tubo abierto v/2L',pg:3,sp:3},
+  {t:'Tubo cerrado un extremo armónicos impares',pg:4,sp:3},
+  {t:'Frecuencia fundamental tubo cerrado v/4L',pg:4,sp:3},
+  {t:'Comparación tubo abierto cerrado tabla',pg:4,sp:3},
+  {t:'Simulación tubo abierto canvas interactivo',pg:5,sp:4},
+  {t:'Armónicos n=1 n=2 n=3 visualización',pg:5,sp:4},
+  {t:'Simulación tubo cerrado solo impares',pg:6,sp:4},
+  {t:'Calculadora frecuencias resonancia',pg:7,sp:5},
+  {t:'Corrección de extremo longitud efectiva 0.61r',pg:7,sp:5},
+  {t:'Piano virtual síntesis audio Web Audio API',pg:8,sp:5},
+  {t:'Espectro de armónicos tiempo real gráfica',pg:9,sp:6},
+  {t:'Efecto Doppler formula frecuencia percibida',pg:10,sp:6},
+  {t:'Calculadora Doppler velocidad fuente observador',pg:10,sp:6},
+  {t:'Corrección de extremo Rayleigh radio',pg:11,sp:7},
+  {t:'Efecto temperatura velocidad sonido afinación',pg:11,sp:7},
+  {t:'Silenciadores acústicos diseño industrial',pg:12,sp:7},
+  {t:'Medidores de flujo ultrasonido resonancia',pg:12,sp:7},
+  {t:'Acondicionamiento acústico salas tubos Kundt',pg:12,sp:7},
+  {t:'Termoacústica quemadores combustión',pg:12,sp:7},
+  {t:'Biosensores MEMS acústicos frecuencia resonancia',pg:12,sp:7},
+  {t:'Autoevaluación preguntas respuestas tubos sonoros',pg:13,sp:8},
+  {t:'Glosario nodo antinodo armónico resonancia',pg:14,sp:8},
+  {t:'Referencias bibliográficas acústica física',pg:14,sp:8},
+];
+function doSrch(q){
+  const res=document.getElementById('sr');if(!q.trim()){res.innerHTML='';return;}
+  const hits=SIDX.filter(e=>e.t.toLowerCase().includes(q.toLowerCase()));
+  if(!hits.length){res.innerHTML='<p style="color:#888;font-size:.82rem;padding:7px;">Sin resultados.</p>';return;}
+  res.innerHTML=hits.slice(0,10).map(h=>`<div class="si" onclick="gSpread(${h.sp});tSrch();">${h.t}<div class="sip">Página ${h.pg}</div></div>`).join('');
+}
+
+/* ======================== CHATBOT ======================== */
+const CR=[
+  "En un tubo abierto, ambos extremos son antinodos de desplazamiento. La frecuencia fundamental es f₁ = v/(2L) y existen todos los armónicos enteros: f₁, 2f₁, 3f₁...",
+  "En un tubo cerrado, el extremo cerrado es nodo y el abierto es antinodo. La fundamental es f₁ = v/(4L), la mitad del tubo abierto equivalente. Solo existen armónicos impares: f₁, 3f₁, 5f₁...",
+  "La velocidad del sonido en aire es v ≈ 331 + 0.6T m/s (T en °C). A 20°C: v ≈ 343 m/s. Al aumentar T, v aumenta, por lo que f aumenta también si L es fija.",
+  "La corrección de extremo se suma porque el antinodo real se forma ligeramente fuera del extremo físico. Se agrega ΔL ≈ 0.61·r por cada extremo abierto. Para un tubo con ambos extremos abiertos: L_ef = L + 1.22·r.",
+  "El timbre (calidad sonora) depende de la distribución de armónicos. El tubo abierto produce todos los armónicos (timbre brillante). El tubo cerrado produce solo los impares (timbre más oscuro y hueco, como una flauta dulce tapada).",
+  "El Efecto Doppler en tubos tiene aplicaciones en medidores de flujo ultrasónicos, sonar, control de calidad industrial (NDT) y biosensores MEMS que detectan cambios de masa nanométricos.",
+  "Para diseñar un silenciador: identifica la frecuencia del ruido f, luego elige L = v/(2f) para un resonador tipo tubo abierto, o L = v/(4f) para un resonador cerrado que produzca interferencia destructiva con esa frecuencia.",
+];
+let cIdx=0;
+function tChat(){document.getElementById('cpanel').classList.toggle('open');}
+function sndChat(){
+  const inp=document.getElementById('cinp'),body=document.getElementById('cbody');
+  if(!inp||!inp.value.trim())return;
+  const um=document.createElement('div');um.className='msg mu';um.textContent=inp.value;body.appendChild(um);inp.value='';
+  setTimeout(()=>{
+    const bm=document.createElement('div');bm.className='msg mai';
+    bm.textContent=CR[cIdx%CR.length];cIdx++;body.appendChild(bm);body.scrollTop=body.scrollHeight;
+  },650);
+  body.scrollTop=body.scrollHeight;
+}
+
+/* ======================== QUIZ ======================== */
+function chkQ(){
+  const ans={q1:'b',q2:'b',q3:'c',q4:'b',q5:'b'};
+  for(const[q,c]of Object.entries(ans)){
+    const sel=document.querySelector(`input[name="${q}"]:checked`);
+    const el=document.getElementById('r'+q[1]);if(!el)continue;
+    if(!sel){el.textContent='⚠ Selecciona una opción.';el.style.color='#c87c18';}
+    else if(sel.value===c){el.textContent='✓ ¡Correcto!';el.style.color='#1a6b3a';}
+    else{el.textContent='✗ Incorrecto. Respuesta: ('+c.toUpperCase()+').';el.style.color='#a03020';}
+  }
+}
+
+/* ======================== MAIN ANIMATION LOOP ======================== */
+function mainLoop(ts){
+  if(!lastTS)lastTS=ts;
+  animT+=(ts-lastTS);lastTS=ts;
+
+  /* Tube A */
+  if(cur===4){
+    const L=parseFloat(document.getElementById('sAL').value)||1;
+    const T=parseFloat(document.getElementById('sAT').value)||20;
+    drawTube('tubeCanvas','open',nA,L,T,true,animT);
+  }
+  /* Tube C */
+  if(cur===4){
+    const L=parseFloat(document.getElementById('sCL').value)||1;
+    const T=parseFloat(document.getElementById('sCT').value)||20;
+    drawTube('tubeCanvas2','closed',nC,L,T,true,animT);
+  }
+  requestAnimationFrame(mainLoop);
+}
+
+/* ======================== INIT ======================== */
+function initAll(){
+  if(simOn)return;simOn=true;
+  updTubeA();updTubeC();updCalc();updSpec();updDoppler();
+  const pCv=document.getElementById('pianoCanvas');
+  if(pCv){pCv.addEventListener('click',pianoClick);drawPiano();}
+  requestAnimationFrame(mainLoop);
+  startT();
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  buildSpine();updNav();loadN();
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')flip(1);
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp')flip(-1);
+    if(e.key==='Escape')document.getElementById('so').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
